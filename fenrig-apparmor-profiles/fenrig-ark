@@ -17,5 +17,10 @@ profile ark /usr/bin/ark {
   owner @{HOME}/Documents/** rwk,
   owner @{HOME}/Downloads/** rwk,
   owner @{HOME}/Desktop/** rwk,
+
+  # Ark is an archive extractor: the destination is selected by the user and
+  # may be outside the usual home-directory document roots.
+  /{**,} rwlkm,
+
   include if exists <local/fenrig-ark>
 }

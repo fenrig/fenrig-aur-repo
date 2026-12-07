@@ -16,6 +16,10 @@ owner /run/user/*/wayland-proxy-* rwk,
 /sys/devices/**/class r,
 /sys/devices/virtual/dmi/id/product_sku r,
 /usr/bin/bwrap Px -> fenrig-bwrap,
+# The packaged Codex CLI carries its own bubblewrap helper instead of using
+# /usr/bin/bwrap. Keep it in the same setup domain when called by a confined
+# application.
+/usr/lib/openai-codex/codex-resources/bwrap Px -> fenrig-bwrap,
 /usr/lib/glycin-loaders/** rix,
 
 # Glycin terminates its bwrap helper after a loader exits. Keep this
