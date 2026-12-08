@@ -9,4 +9,4 @@ include <abstractions/fenrig-electron-common>
 # profile-sync-daemon stores the active Chromium-family profile on the
 # per-user runtime filesystem. Permit profile and lock-file maintenance.
 owner /run/user/*/psd/ rw,
-owner /run/user/*/psd/** rwk,
+owner /run/user/*/psd/** rwkl,
