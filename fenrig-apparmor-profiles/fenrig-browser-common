@@ -65,6 +65,11 @@ owner @{HOME}/.config/mozilla/ rw,
 owner @{HOME}/.config/mozilla/** rwk,
 owner @{HOME}/.config/gtk-3.0/ r,
 owner @{HOME}/.config/gtk-3.0/** r,
+ # profile-sync-daemon stores the active browser profile on the per-user
+ # runtime filesystem. Firefox must be able to create and maintain locks
+ # such as `.parentlock` there.
+ owner /run/user/*/psd/ rw,
+ owner /run/user/*/psd/** rwk,
 owner @{HOME}/Downloads/ r,
 owner @{HOME}/Downloads/** rwk,
 owner @{HOME}/{Documents,Documenten,Pictures,Afbeeldingen,Desktop,Bureaublad}/ rw,
