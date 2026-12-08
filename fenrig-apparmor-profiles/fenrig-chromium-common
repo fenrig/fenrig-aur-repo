@@ -10,4 +10,4 @@ include <abstractions/fenrig-electron-common>
 # per-user runtime filesystem. Permit profile and lock-file maintenance.
 owner /run/user/*/psd/ rw,
 owner /run/user/*/psd/*/ rwkl,
-owner /run/user/*/psd/*/** rwkl,
+owner /run/user/*/psd/*/** rwklm,
