@@ -70,7 +70,7 @@ owner @{HOME}/.config/gtk-3.0/** r,
  # such as `.parentlock` there.
  owner /run/user/*/psd/ rw,
 owner /run/user/*/psd/*/ rwkl,
-owner /run/user/*/psd/*/** rwkl,
+owner /run/user/*/psd/*/** rwklm,
 owner @{HOME}/Downloads/ r,
 owner @{HOME}/Downloads/** rwk,
 owner @{HOME}/{Documents,Documenten,Pictures,Afbeeldingen,Desktop,Bureaublad}/ rw,

@@ -6,6 +6,8 @@ include <tunables/global>
 # file is loaded with --replace; /etc/apparmor.d/firefox is never overwritten.
 profile firefox /usr/lib/firefox/firefox {
   include <abstractions/fenrig-browser-common>
+  # Firefox's crashhelper traces its browser peer while handling crashes.
+  ptrace (trace) peer=firefox,
   /usr/lib/firefox/firefox rix,
   /usr/lib/firefox/ r,
   /usr/lib/firefox/{crashhelper,gfxtest,plugin-container} rix,
