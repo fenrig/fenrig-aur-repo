@@ -8,12 +8,12 @@ profile chrome /opt/google/chrome/chrome {
   include <abstractions/fenrig-chromium-common>
   /opt/google/chrome/** ixr,
   /usr/lib/thunderbird/thunderbird Px -> thunderbird,
-  owner @{HOME}/.config/google-chrome/** rwk,
+  owner @{HOME}/.config/google-chrome/** rwkm,
   owner @{HOME}/.cache/google-chrome/ rw,
-  owner @{HOME}/.cache/google-chrome/** rwk,
+  owner @{HOME}/.cache/google-chrome/** rwkm,
   owner @{HOME}/.pki/ r,
   owner @{HOME}/.pki/nssdb/ rw,
   owner @{HOME}/.pki/nssdb/** rwk,
-  owner @{HOME}/.local/share/google-chrome/** rwk,
+  owner @{HOME}/.local/share/google-chrome/** rwkm,
   include if exists <local/fenrig-chrome>
 }

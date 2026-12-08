@@ -8,12 +8,12 @@ profile chromium /usr/lib/chromium/chromium {
   include <abstractions/fenrig-chromium-common>
   /usr/lib/chromium/** ixr,
   /usr/lib/thunderbird/thunderbird Px -> thunderbird,
-  owner @{HOME}/.config/chromium/** rwk,
+  owner @{HOME}/.config/chromium/** rwkm,
   owner @{HOME}/.cache/chromium/ rw,
-  owner @{HOME}/.cache/chromium/** rwk,
+  owner @{HOME}/.cache/chromium/** rwkm,
   owner @{HOME}/.pki/ r,
   owner @{HOME}/.pki/nssdb/ rw,
   owner @{HOME}/.pki/nssdb/** rwk,
-  owner @{HOME}/.local/share/chromium/** rwk,
+  owner @{HOME}/.local/share/chromium/** rwkm,
   include if exists <local/fenrig-chromium>
 }
