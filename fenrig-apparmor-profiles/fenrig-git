@@ -17,6 +17,8 @@ profile /usr/bin/git flags=(attach_disconnected) {
   network unix stream,
 
   /usr/bin/git rix,
+  /usr/lib/git-core/git-pack-objects rix,
+  /usr/lib/git-core/git-send-pack rix,
   /usr/lib/git-core/** ix,
   /usr/share/git-core/templates/** r,
   /etc/gitconfig r,
@@ -25,6 +27,8 @@ profile /usr/bin/git flags=(attach_disconnected) {
   owner @{HOME}/.config/git/** rw,
   owner @{HOME}/.git-credentials rw,
   owner @{HOME}/.ssh/known_hosts r,
+  owner @{HOME}/.git/ r,
+  owner @{HOME}/.git/**/ rwkl,
   owner @{HOME}/** rwkl,
   /tmp/git-* rwk,
 

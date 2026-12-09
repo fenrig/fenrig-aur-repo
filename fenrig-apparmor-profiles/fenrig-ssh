@@ -26,6 +26,7 @@ profile /usr/bin/ssh flags=(attach_disconnected) {
   /usr/bin/scp ix,
 
   /etc/ssh/ssh_config r,
+  /etc/ssh/ssh_config.d/ r,
   /etc/ssh/ssh_config.d/** r,
   /etc/ssh/ssh_known_hosts r,
   /etc/ssh/ssh_known_hosts2 r,
