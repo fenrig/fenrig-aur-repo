@@ -9,6 +9,9 @@ profile firefox /usr/lib/firefox/firefox {
   # Firefox's forkserver needs this while setting up its user-namespace
   # sandbox. Keep the allowance limited to Firefox's confined profile.
   capability sys_admin,
+  capability sys_chroot,
+  # crashhelper uses ptrace to collect diagnostics from Firefox peers.
+  capability sys_ptrace,
   # Firefox's crashhelper traces its browser peer while handling crashes.
   ptrace (trace) peer=firefox,
   /usr/lib/firefox/firefox rix,
