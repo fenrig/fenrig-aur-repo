@@ -16,7 +16,7 @@ profile /usr/bin/git flags=(attach_disconnected) {
   network inet6 stream,
   network unix stream,
 
-  /usr/bin/git mr,
+  /usr/bin/git rix,
   /usr/lib/git-core/** ix,
   /usr/share/git-core/templates/** r,
   /etc/gitconfig r,
@@ -25,7 +25,7 @@ profile /usr/bin/git flags=(attach_disconnected) {
   owner @{HOME}/.config/git/** rw,
   owner @{HOME}/.git-credentials rw,
   owner @{HOME}/.ssh/known_hosts r,
-  owner @{HOME}/** rwk,
+  owner @{HOME}/** rwkl,
   /tmp/git-* rwk,
 
   # Git transports commonly execute the separately confined SSH client.
