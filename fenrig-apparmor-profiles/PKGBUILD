@@ -1,7 +1,7 @@
 # Maintainer: Fenrig
 pkgname=fenrig-apparmor-profiles
 pkgver=0.1.1
-pkgrel=32
+pkgrel=34
 pkgdesc='Restrictive AppArmor policies for common Plasma desktop applications'
 arch=('any')
 url='https://github.com/fenrig/fenrig-aur-repo'
@@ -31,9 +31,7 @@ optdepends=(
   'stremio-enhanced-fenrig: Stremio Enhanced launcher covered by the Stremio policy'
   'mumble: Mumble executable covered by the Mumble policy'
   'transmission-qt: optional Qt torrent client executable covered by the Transmission policy'
-  'mpv: mpv media player executable covered by the mpv policy'
-  'vlc: VLC media player executable covered by the VLC policy'
-  'ffmpeg: FFmpeg and FFprobe executables covered by their media policies'
+  'ffmpeg: FFprobe executable covered by the FFprobe policy'
   'yt-dlp: YouTube and other video-site extraction helper used by mpv'
   'lutris: broad Lutris game launcher and runtime policy'
   'electron: optional system Electron runtime policy; applies to all apps using that runtime'
@@ -68,11 +66,8 @@ source=(
   'fenrig-stremio-enhanced'
   'fenrig-mumble'
   'fenrig-transmission-qt'
-  'fenrig-mpv'
   'fenrig-mpv-yt-dlp'
-  'fenrig-vlc'
   'fenrig-ffprobe'
-  'fenrig-ffmpeg'
   'fenrig-lutris'
   'fenrig-electron'
   'fenrig-discord'
@@ -120,7 +115,6 @@ source=(
   'fenrig-ntpd'
   'fenrig-nscd'
   'fenrig-sshd'
-  'fenrig-git'
   'fenrig-ssh'
   'fenrig-openssl'
   'fenrig-user-application'
@@ -145,11 +139,8 @@ sha512sums=('48a9cf0018880f28972bfc45b0801c6c854b7a1429dcd2e50afc8cb9bf7cbf1a7c5
             'e8476b5ba38f2330c1a885ac99011a253757aa0707a1e9f16162a96576e3e61d2958dbf9dcd9c1653c96eadd9b352e8c382c91ea5f4c43dcd9559882e3103cfe'
             'be2d737fde484287bae07861b9e5632d4e9982f679d39aab2fcb2ee7e3bfbab8e1aabc975f0038f396b798ecf9640b98c0dcc47c32c64869cfa5c5d0299d8403'
             'b003a2b381496022b57389e1b5df4ae058698749bdd31ee0f683706aa6dc92b0fb4d8840a5da4743559396a4eafb853068bc099e70cc4046f130d639f324b8db'
-            'b4b7377ec59e88c6c4cac3a3c11e904799a6febeac53198c1519b22387b2334f9b8f065495af8909f982ceeb6195c963264b987151cbe3521573c3e825c1305b'
             'b3c91d7b1f8c188f910a2d7dcc4b683a95ce657bccaf5f881587c37972c463afc9d4929dd3401ab3c9fd5468f8215faa2a69be6e754b5e5769b581a65e0bd41b'
-            '1296e184b3a86ec28e8bac8b69a1d098cd1f8c3addcfccaaeee730f4c228ec2c23896fafcbf736b4f41f861f99f70a4311bada4fab1629086c3dc8bd65845d44'
             '372675a49c1d4a79d1fa3ba71b5d5d99777b8f4d77b01e33157cf185b1f480ce9bf74dfb1dcbab034d48df6067aca9e069003f2e98c581ff6540496216c683f9'
-            'd4729afd55ad44c39e209344ab374361f5f603bdf853b04b650d2ffe83147fa9879006ada5ee66d995f67a35c0b9f48765e40ed4561a5645417c0b56270898b9'
             '15b8ec27ee5255bc75d60f0098ed30434f5b7f5d0bea053561b005be49e2b8278f5ddc0f7509dd83da017c478513980ee9b9a42d5758baa10c963617d5308113'
             '678216f023bd4b30c8baeed07e4edd9a87cef468ee22f16cdf70f9af554ee5668dab882117e9d3959f63f5b649e30e58fad3a55005d23877a573bcdc1c9815ff'
             '7edeefff8a206f69d1b49e94245ca721c90320588b89e1ae119a067a608f214db94e065139c6b99e3c6926c5ff7b74423ad629193c15e48e50a2e956cf27b372'
@@ -176,11 +167,11 @@ sha512sums=('48a9cf0018880f28972bfc45b0801c6c854b7a1429dcd2e50afc8cb9bf7cbf1a7c5
             '002832a1fe0923bc92c3699563bb097ad1ecf162f27a3e98638a1cd0f1995138eda41516c5c09532def4d601f5f80708ec4575dbed60b229b93378dcd7a422d7'
             '98cf11acad010993035d64e40f2591a61e5ec2d79a485b77a18552b54e1a07f83d13839852a11d75b541d47c313766a105d89d9de61df59f1c6993f46e00f580'
             'a37d12950f6690319e8c4218fb51f60c5eab4d86ec000390962d8a0edfbf9a96bb89ec36b397ddb950aa44dc255f7816168e63355fdacd287820410d77ead376'
-            'db5db62f41903ba57302dfc244b519fce069e418bbe99283dd06bf9446f200c3b5f784bfd97dd011745fa803900be383f9591a69e0dfc46202ea61f0615b3a2f'
+            'f591bf674a3cc42a91279a58a445bb7794bfd811b9ddc456928b914c5720fdfb5df4eec143f08750c285a8fbd29b8b02b46408e4ddfaa087505c1ba636c1745f'
             '535e5844048a9bce8c03ea3e9ff6f5d2eb1da6811bd5539a4c577c09c705fc83ac9660b19be42e59b42a56b1f7379da1208d7e5e5c90fbdedee5b64eb08fe958'
-            '26ef375098caacb2c350c4497794a78f7d019c43baee2dd40b01a85f5ee746dfbf520ff8b808df5fc7f0dcaca973f5b5f333fe8d9bd0d29af92a6ff02a867fce'
-            '8cb30a4cc1651fdf88e6a43b0af3199b965df85ab539d14cfa9cb45c1ee4131558697003725a9c41254bab524db4760a2ba24e52f18b4d2b64d587f268b204c5'
-            '2be0571a9aa20c21e6338b58e41019f52e004218c8730c123244f1d00da180b433a34da23a63b51e21812b742d5d6f696896a8f8fd455902db28384e1f2bb1d5'
+            '2b63addb8a0b6c2a2d0407fcc41574d4e2879fe6c661de3e5bb33ccd88faf10102c1e18fa72143b91f53a32bc8b35dcfe8cefc8982da275ff32f8db87e3e7b65'
+            '299842843eda742861b8d2a0dfdd2d03c1a063fb234e06bb11c8b3f6e4c413ceef39652cc4ff925f78876e817c1dc90e401514049806208380f7b9b76af8b0e1'
+            '3b071fa569b00d911f86e61b9aac62c2beb8087c12c7e89f4385ba7221a515a0d15daf1e9a8feed94b1e450234843f34bb6a0afcf83cca8e6b9c726d05743a3c'
             '5fcf0a3325d64e27063c0c07bc2017d00fd060f5b070c1d59888c072197ba661acdc074087d55895186264456f49d26a801554468d0e76a2a8b21eb300d92027'
             '13a82174bca5eedc7267f69bbd939f7c29011e57f19dfb87655fd882b6c47a3ef7c78e16002ee7a1c90fb4fd426cce3015814802e5002a31c0656a5d24df87ea'
             'e7926e164a453f0c4e10cfc7de9502d6e83221e21d1cb0537b2376be994411214f45de116e3955b5e781b05b73d9a1d58940a67e52cd7d3c747d6594c928963f'
@@ -197,7 +188,6 @@ sha512sums=('48a9cf0018880f28972bfc45b0801c6c854b7a1429dcd2e50afc8cb9bf7cbf1a7c5
             '06089d9cc4db99258b525ec0fd5215b88ecfee99ed0fccc5fe1362147424e7844b957a52e4cdaabecdf31ccbbfb0b1440f215090a77dfb4479327f9b84a18492'
             'ccea1526367e1e6a5805ffd4a66227a0cc8c230c3525b4dba75d4e7ac1ced3d74620b2200e15d96f1133af76ad0f74b3376dcc4e44a513d1ad2c68be285550c8'
             'bdc0cb0b1bb80297cc6e5941c25ed0391e39ed17349ee50d379eccc3937abd22e5a1745d5b756ebd7c0a7d9f4fa78392ce33b954b0ac06405699d47395739b37'
-            '72dce2e15bc38485a05be345b8b4c75167da333a70f9b382d885f858ce1d5849e046e509c2e82cd966ca3292aae2de73e646d2eb2e53c5aa568db8e8759234c1'
             'ee9e50556889b81a3e9ba37d9b016ea787b7be41609948a02337b7e0221944dcbe2042309e10ad258d200c79b441a0eb54a468e4b72839a4cd6bc265cae57ae1'
             '1898571c17026a9e4bfbaae2160d0c45b666a3603b21eaa11ba48875a9c17d3e355e4725537760ec79cca64f6beacca27fd64ede2322a2208abe74a40fd0df80'
             'cf73170706bde81de1f2ecf8d67562c57d3d24a926266a74bf61af1c7de5f11b5e6a715912903ac4370857977ecee76658e86616b829bc1418b3f83d55fe81fe')
@@ -209,7 +199,7 @@ check() {
     fenrig-abiword fenrig-gnumeric fenrig-calligra
     fenrig-evince fenrig-gwenview fenrig-okular fenrig-ark fenrig-spectacle
     fenrig-chromium fenrig-chrome fenrig-cromite fenrig-wowup-cf fenrig-ferdium fenrig-mumble
-    fenrig-transmission-qt fenrig-mpv fenrig-mpv-yt-dlp fenrig-vlc fenrig-ffprobe fenrig-ffmpeg
+    fenrig-transmission-qt fenrig-mpv-yt-dlp fenrig-ffprobe
     fenrig-lutris fenrig-electron fenrig-discord
     fenrig-steam fenrig-wine fenrig-stremio-enhanced fenrig-clamav-native fenrig-clamav-quarantine-gui
     fenrig-clamav-scan-gui fenrig-clamav-scan-quarantine-helper fenrig-cupsd
@@ -221,7 +211,7 @@ check() {
     fenrig-dnsmasq
     fenrig-ntpd fenrig-nscd
     fenrig-sshd
-    fenrig-git fenrig-ssh fenrig-openssl
+    fenrig-ssh fenrig-openssl
   )
   local abstractions=(
     fenrig-browser-common fenrig-sandbox-common fenrig-runtime-common
@@ -271,11 +261,8 @@ package() {
   install -Dm644 "$srcdir/fenrig-ferdium" "$pkgdir/etc/apparmor.d/fenrig-ferdium"
   install -Dm644 "$srcdir/fenrig-mumble" "$pkgdir/etc/apparmor.d/fenrig-mumble"
   install -Dm644 "$srcdir/fenrig-transmission-qt" "$pkgdir/etc/apparmor.d/fenrig-transmission-qt"
-  install -Dm644 "$srcdir/fenrig-mpv" "$pkgdir/etc/apparmor.d/fenrig-mpv"
   install -Dm644 "$srcdir/fenrig-mpv-yt-dlp" "$pkgdir/etc/apparmor.d/fenrig-mpv-yt-dlp"
-  install -Dm644 "$srcdir/fenrig-vlc" "$pkgdir/etc/apparmor.d/fenrig-vlc"
   install -Dm644 "$srcdir/fenrig-ffprobe" "$pkgdir/etc/apparmor.d/fenrig-ffprobe"
-  install -Dm644 "$srcdir/fenrig-ffmpeg" "$pkgdir/etc/apparmor.d/fenrig-ffmpeg"
   install -Dm644 "$srcdir/fenrig-lutris" "$pkgdir/etc/apparmor.d/fenrig-lutris"
   install -Dm644 "$srcdir/fenrig-electron" "$pkgdir/etc/apparmor.d/fenrig-electron"
   install -Dm644 "$srcdir/fenrig-discord" "$pkgdir/etc/apparmor.d/fenrig-discord"
@@ -319,7 +306,6 @@ package() {
   install -Dm644 "$srcdir/fenrig-ntpd" "$pkgdir/etc/apparmor.d/fenrig-ntpd"
   install -Dm644 "$srcdir/fenrig-nscd" "$pkgdir/etc/apparmor.d/fenrig-nscd"
   install -Dm644 "$srcdir/fenrig-sshd" "$pkgdir/etc/apparmor.d/fenrig-sshd"
-  install -Dm644 "$srcdir/fenrig-git" "$pkgdir/etc/apparmor.d/fenrig-git"
   install -Dm644 "$srcdir/fenrig-ssh" "$pkgdir/etc/apparmor.d/fenrig-ssh"
   install -Dm644 "$srcdir/fenrig-openssl" "$pkgdir/etc/apparmor.d/fenrig-openssl"
   install -Dm755 "$srcdir/fenrig-apparmor-profiles-reload" "$pkgdir/usr/lib/fenrig-apparmor-profiles/reload"

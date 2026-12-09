@@ -2,9 +2,9 @@
 
 Experimental Arch package for restrictive AppArmor policies covering native
 Firefox, Thunderbird, LibreOffice, Evince, Gwenview, Okular, Ark, Spectacle,
-Chromium, Google Chrome, Cromite, WoWUp-CF, Mumble, Transmission Qt, Discord, VLC,
-FFmpeg/FFprobe, LibreOffice, WPS Office, AbiWord, Gnumeric, Calligra, and a specific system Electron runtime,
-plus mpv with its yt-dlp YouTube helper and Lutris, on KDE
+Chromium, Google Chrome, Cromite, WoWUp-CF, Mumble, Transmission Qt, Discord,
+FFprobe, LibreOffice, WPS Office, AbiWord, Gnumeric, Calligra, and a specific system Electron runtime,
+plus the yt-dlp YouTube helper and Lutris, on KDE
 Plasma, especially Plasma Wayland.
 It also installs broad compatibility profiles for Steam/Proton and Wine.
 The package includes an Arch-specific CUPS daemon profile based on Debian's
@@ -23,7 +23,7 @@ rules can be supplied through `local/fenrig-smbd-shares`.
 
 GPU support
 
-The browser, document, Electron, mpv, Lutris, Steam, and Wine policy families
+The browser, document, Electron, Lutris, Steam, and Wine policy families
 include Arch's Mesa and Vulkan abstractions. The package additionally covers
 DRM enumeration and NVIDIA UVM/caps device nodes used by some newer drivers.
 This supports the normal AMD, Intel, and NVIDIA render paths, subject to the
@@ -178,8 +178,7 @@ The same naming pattern applies to the added applications, for example
 `local/fenrig-okular` or `local/fenrig-libreoffice`. These paths are not owned
 by the package and survive upgrades. Review every
 addition; do not paste a complete home-directory or arbitrary-execution rule.
-For mpv, use `local/fenrig-mpv` for narrowly justified mpv helper programs or
-`local/fenrig-mpv-yt-dlp` for yt-dlp-specific additions.
+For yt-dlp, use `local/fenrig-mpv-yt-dlp` for narrowly justified additions.
 Lutris-specific allowances belong in `local/fenrig-lutris`.
 
 ## Build and install
@@ -275,7 +274,7 @@ apparmor_parser --skip-kernel-load --skip-read-cache --abort-on-error \
 apparmor_parser --skip-kernel-load --skip-read-cache --abort-on-error \
   -I /etc/apparmor.d -Q /etc/apparmor.d/fenrig-clamav-native
 for profile in fenrig-libreoffice fenrig-evince fenrig-gwenview \
-  fenrig-okular fenrig-ark fenrig-spectacle fenrig-mpv; do
+  fenrig-okular fenrig-ark fenrig-spectacle; do
   apparmor_parser --skip-kernel-load --skip-read-cache --abort-on-error \
     -I /etc/apparmor.d -Q "/etc/apparmor.d/$profile"
 done
@@ -301,7 +300,7 @@ Run this on one unmanaged pilot machine, with fresh application restarts, and
 record profile labels from `aa-status` and `/proc/$PID/attr/current`:
 
 1. Start Firefox, Thunderbird, LibreOffice, Gwenview, Okular, Ark, Spectacle,
-   mpv, Transmission Qt, and Lutris; start Evince if installed. Verify the main process and
+   Transmission Qt, and Lutris; start Evince if installed. Verify the main process and
    plugin/helper children remain functional and retain their built-in sandbox.
    For applications using bwrap/Glycin, record whether helpers show
    `fenrig-bwrap` or `fenrig-bwrap-unpriv` in `/proc/$PID/attr/current` and
@@ -316,12 +315,7 @@ record profile labels from `aa-status` and `/proc/$PID/attr/current`:
    have their own policy or remain unconfined by the desktop policy.
 4. Verify Plasma Wayland rendering, clipboard, audio/video, camera/microphone,
    printing, notifications, portals/file chooser, and KDE browser integration.
-5. For mpv, play a local file and a YouTube URL, verify Lua scripts under
-   `~/.config/mpv/scripts` load, verify yt-dlp starts under the separate
-   `fenrig-mpv-yt-dlp` profile,
-   test subtitles/cache/screenshots, and confirm unrelated helper execution is
-   denied unless explicitly added through a local include.
-6. With ClamAV running, scan a harmless test file through both extensions and
+5. With ClamAV running, scan a harmless test file through both extensions and
    verify the host process has label `fenrig-clamav-native` and connects only
    to `/run/clamav/clamd.ctl`. Open the quarantine UI from each extension and
    verify the viewer has label `fenrig-clamav-quarantine-gui`, can list and
@@ -419,21 +413,7 @@ Mumble has explicit TCP/UDP network and audio allowances, but its game
 integration plugins may legitimately need access to game processes or memory;
 those are not granted by this profile.
 
-mpv has explicit Wayland/audio/video/GPU and network access, read-only access
-to normal media directories, and write access only to its configuration,
-cache, yt-dlp cache, downloads, and configured screenshot directory. Lua is
-embedded in mpv, so Lua scripts are read from the mpv configuration tree and
-run inside the mpv profile; they do not receive arbitrary shell execution.
-YouTube playback transitions only `/usr/bin/yt-dlp` into a separate restricted
-child profile with Python libraries and network access. A Lua extension that
-requires another helper must be reviewed and added through a local include.
-
-VLC has explicit GUI, audio/video, GPU, removable-media, and network access,
-while its configuration, cache, and normal media directories remain scoped to
-the owning user. FFprobe is a read-mostly media analyzer with network access
-for URL inputs; FFmpeg additionally has write access to the normal media output
-directories. Both inherit the shared sensitive-data denies and do not receive
-shell/helper execution rules.
+FFprobe is a read-mostly media analyzer with network access for URL inputs.
 
 LibreOffice and WPS Office share the `fenrig-office-common` abstraction. It
 combines the document/desktop rules with the sensitive-data restrictions, while
