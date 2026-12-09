@@ -6,11 +6,14 @@ include <tunables/global>
 # package-owned /etc/apparmor.d/chromium file.
 profile chromium /usr/lib/chromium/chromium {
   include <abstractions/fenrig-chromium-common>
+  capability sys_admin,
+  capability sys_chroot,
   /usr/lib/chromium/** ixr,
   /usr/lib/thunderbird/thunderbird Px -> thunderbird,
-  owner @{HOME}/.config/chromium/** rwkm,
-  owner @{HOME}/.cache/chromium/ rw,
-  owner @{HOME}/.cache/chromium/** rwkm,
+  owner @{HOME}/.config/chromium/ rwl,
+  owner @{HOME}/.config/chromium/** rwkml,
+  owner @{HOME}/.cache/chromium/ rwl,
+  owner @{HOME}/.cache/chromium/** rwkml,
   owner @{HOME}/.pki/ r,
   owner @{HOME}/.pki/nssdb/ rw,
   owner @{HOME}/.pki/nssdb/** rwk,

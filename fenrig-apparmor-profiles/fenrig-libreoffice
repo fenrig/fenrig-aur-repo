@@ -9,6 +9,7 @@ profile libreoffice /usr/lib/libreoffice/program/soffice.bin {
   /etc/libreoffice/{bootstraprc,psprint.conf,sofficerc} r,
   /usr/bin/{bash,paperconf} rix,
   /usr/bin/gpg rPx -> libreoffice-gpg,
+  /usr/bin/gpgconf rix,
   /usr/bin/lpr rix,
   /usr/lib/libreoffice/program/{oosplash,senddoc,xpdfimport} rPx -> libreoffice-helper,
   /usr/lib/firefox/firefox Px -> firefox,
