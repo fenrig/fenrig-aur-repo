@@ -1,0 +1,36 @@
+# vim:syntax=apparmor
+abi <abi/4.0>,
+
+include <tunables/global>
+
+# Generic Git client profile. Repository contents are user-owned data; site
+# policy can narrow this further through local/fenrig-git.
+profile /usr/bin/git flags=(attach_disconnected) {
+  include <abstractions/base>
+  include <abstractions/nameservice>
+  include <abstractions/openssl>
+  include <abstractions/ssl_certs>
+  include <abstractions/user-tmp>
+
+  network inet stream,
+  network inet6 stream,
+  network unix stream,
+
+  /usr/bin/git mr,
+  /usr/lib/git-core/** ix,
+  /usr/share/git-core/templates/** r,
+  /etc/gitconfig r,
+  /etc/gitconfig.d/** r,
+  owner @{HOME}/.gitconfig{,.worktree} rw,
+  owner @{HOME}/.config/git/** rw,
+  owner @{HOME}/.git-credentials rw,
+  owner @{HOME}/.ssh/known_hosts r,
+  owner @{HOME}/** rwk,
+  /tmp/git-* rwk,
+
+  # Git transports commonly execute the separately confined SSH client.
+  /usr/bin/ssh Px,
+  /usr/bin/git-lfs ix,
+
+  include if exists <local/fenrig-git>
+}

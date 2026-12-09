@@ -64,7 +64,14 @@ fenrig-evince fenrig-gwenview fenrig-okular fenrig-ark fenrig-spectacle
 fenrig-chromium fenrig-chrome fenrig-cromite fenrig-wowup-cf fenrig-ferdium fenrig-mumble
 fenrig-transmission-qt fenrig-mpv fenrig-lutris fenrig-electron fenrig-discord
 fenrig-steam fenrig-wine fenrig-stremio-enhanced fenrig-clamav-native fenrig-clamav-quarantine-gui
-fenrig-clamav-scan-gui fenrig-clamav-scan-quarantine-helper'
+fenrig-clamav-scan-gui fenrig-clamav-scan-quarantine-helper fenrig-cupsd
+fenrig-cups-browsed fenrig-avahi-daemon fenrig-smbd fenrig-nmbd fenrig-winbindd
+fenrig-samba-bgqd fenrig-samba-dcerpcd fenrig-samba-rpcd fenrig-samba-rpcd-classic
+fenrig-samba-rpcd-spoolss'
+fenrig-dnsmasq'
+fenrig-ntpd fenrig-nscd'
+fenrig-sshd'
+fenrig-git fenrig-ssh fenrig-openssl'
 missing=0
 for profile in $profiles; do
   if [ ! -r "$profile_dir/$profile" ]; then
@@ -126,6 +133,19 @@ check_labels chromium chromium
 check_labels chrome chrome
 check_labels lutris lutris
 check_labels mpv mpv
+check_labels cupsd /usr/bin/cupsd
+check_labels cups-browsed /usr/bin/cups-browsed
+check_labels avahi-daemon /usr/bin/avahi-daemon
+check_labels smbd /usr/bin/smbd
+check_labels nmbd /usr/bin/nmbd
+check_labels winbindd /usr/bin/winbindd
+check_labels dnsmasq /usr/bin/dnsmasq
+check_labels ntpd /usr/bin/ntpd
+check_labels nscd /usr/bin/nscd
+check_labels sshd /usr/bin/sshd
+check_labels git /usr/bin/git
+check_labels ssh /usr/bin/ssh
+check_labels openssl /usr/bin/openssl
 
 if command -v journalctl >/dev/null 2>&1; then
   denials=$(journalctl -k --since "$since" --no-pager 2>/dev/null |

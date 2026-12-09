@@ -1,0 +1,21 @@
+# vim:syntax=apparmor
+abi <abi/4.0>,
+include <tunables/global>
+
+profile calligra /usr/bin/{calligrawords,calligrasheets,calligrastage} {
+  include <abstractions/fenrig-office-common>
+
+  /usr/bin/{calligrawords,calligrasheets,calligrastage} mr,
+  /usr/lib/** mr,
+  /usr/lib/qt6/plugins/** mr,
+  /usr/share/{,**} r,
+  /etc/xdg/{calligrawordsrc,calligrasheetsrc,calligrastagerc} r,
+
+  owner @{HOME}/.config/{calligrawordsrc,calligrasheetsrc,calligrastagerc} rwk,
+  owner @{HOME}/.cache/calligra/ rw,
+  owner @{HOME}/.cache/calligra/** rwk,
+  owner @{HOME}/.local/share/calligra/ rw,
+  owner @{HOME}/.local/share/calligra/** rwk,
+
+  include if exists <local/fenrig-calligra>
+}

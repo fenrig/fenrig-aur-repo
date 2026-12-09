@@ -1,0 +1,33 @@
+# vim:syntax=apparmor
+abi <abi/4.0>,
+include <tunables/global>
+
+# WPS uses shell launchers in /usr/bin and native ELF entry points below
+# /usr/lib/office6. Attaching to the native programs keeps the launcher
+# outside the policy while confining the document-processing application.
+profile wps-office /usr/lib/office6/{wps,et,wpp,wpspdf} {
+  include <abstractions/fenrig-office-common>
+  include <abstractions/X>
+
+  network inet stream,
+  network inet6 stream,
+  network inet dgram,
+  network inet6 dgram,
+
+  /usr/lib/office6/ r,
+  /usr/lib/office6/** mrix,
+  /usr/share/{,**} r,
+  /etc/xdg/** r,
+  /usr/bin/{bash,cat,dirname,grep,mkdir,sed,test} rix,
+
+  owner @{HOME}/.config/Kingsoft/ rw,
+  owner @{HOME}/.config/Kingsoft/** rwk,
+  owner @{HOME}/.local/share/Kingsoft/ rw,
+  owner @{HOME}/.local/share/Kingsoft/** rwk,
+  owner @{HOME}/.cache/Kingsoft/ rw,
+  owner @{HOME}/.cache/Kingsoft/** rwk,
+  owner @{HOME}/.config/qt5ct/qt5ct.conf r,
+  owner @{HOME}/.config/qt6ct/qt6ct.conf r,
+
+  include if exists <local/fenrig-wps-office>
+}

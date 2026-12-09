@@ -1,0 +1,138 @@
+# vim:syntax=apparmor
+abi <abi/4.0>,
+
+include <tunables/global>
+
+# Arch adaptation of the upstream extra sshd policy. The daemon remains
+# confined while authenticated sessions and explicitly supported shells leave
+# into their normal user context.
+profile /usr/bin/sshd {
+  include <abstractions/authentication>
+  include <abstractions/base>
+  include <abstractions/consoles>
+  include <abstractions/libpam-systemd>
+  include <abstractions/nameservice>
+  include <abstractions/wutmp>
+  include <abstractions/hosts_access>
+
+  capability sys_chroot,
+  capability sys_resource,
+  capability sys_tty_config,
+  capability net_bind_service,
+  capability chown,
+  capability fowner,
+  capability fsetid,
+  capability kill,
+  capability setgid,
+  capability setuid,
+  capability audit_control,
+  capability audit_write,
+  capability dac_override,
+  capability dac_read_search,
+  capability sys_ptrace,
+  deny capability net_admin,
+
+  ptrace (read,trace) peer="unconfined",
+  unix (bind) type=stream addr="@*/bus/sshd/system",
+
+  dbus (send)
+       bus=system
+       path=/org/freedesktop/login1
+       interface=org.freedesktop.login1.Manager
+       member=CreateSessionWithPIDFD
+       peer=(label=unconfined),
+
+  /dev/ptmx rw,
+  /dev/pts/[0-9]* rw,
+  /dev/urandom r,
+  /etc/default/locale r,
+  /etc/environment r,
+  /etc/modules.conf r,
+  /etc/security/** r,
+  /etc/ssh/** r,
+  /etc/ssl/openssl.cnf r,
+  /usr/bin/sshd mrix,
+  /usr/share/ssh/blacklist.* r,
+  /var/log/btmp rw,
+  owner @{run}/sshd{,.init}.pid wl,
+  @{HOME}/.ssh/authorized_keys{,2} r,
+
+  @{PROC}/cmdline r,
+  @{PROC}/1/environ r,
+  @{PROC}/@{pids}/fd/ r,
+  owner @{PROC}/@{pid}/loginuid rw,
+  owner @{PROC}/@{pid}/limits r,
+  owner @{PROC}/@{pid}/uid_map r,
+  owner @{PROC}/@{pid}/mounts r,
+  owner @{PROC}/@{pid}/oom_adj rw,
+  owner @{PROC}/@{pid}/oom_score_adj rw,
+  @{run}/systemd/notify w,
+
+  @{sys}/fs/cgroup/*/user/*/[0-9]*/ rw,
+  @{sys}/fs/cgroup/systemd/user.slice/user-[0-9]*.slice/session-c[0-9]*.scope/ rw,
+
+  /{usr/,}bin/ash Uxr,
+  /{usr/,}bin/bash Uxr,
+  /{usr/,}bin/bash2 Uxr,
+  /{usr/,}bin/bsh Uxr,
+  /{usr/,}bin/csh Uxr,
+  /{usr/,}bin/dash Uxr,
+  /{usr/,}bin/ksh Uxr,
+  /{usr/,}bin/sh Uxr,
+  /{usr/,}bin/tcsh Uxr,
+  /{usr/,}bin/zsh Uxr,
+  /{usr/,}bin/zsh4 Uxr,
+  /{usr/,}bin/zsh5 Uxr,
+  /{usr/,}sbin/nologin Uxr,
+  /{usr/,}bin/false Uxr,
+
+  /usr/bin/passwd Cx -> passwd,
+  @{PROC}/@{pid}/task/@{pid}/attr/exec w,
+  profile passwd {
+    include <abstractions/authentication>
+    include <abstractions/base>
+    include <abstractions/nameservice>
+
+    capability audit_write,
+    capability chown,
+    capability fsetid,
+    capability setuid,
+    capability setgid,
+
+    /usr/bin/passwd r,
+    /dev/pts/[0-9]* rw,
+    @{run}/utmp rwk,
+    owner /etc/.pwd.lock rwk,
+    owner /etc/nshadow rw,
+    owner /etc/shadow rw,
+    owner @{PROC}/@{pid}/loginuid r,
+    /usr/bin/gnome-keyring-daemon ix,
+    capability ipc_lock,
+    owner @{PROC}/@{pid}/status r,
+    owner @{HOME}/.cache/keyring-*/ rw,
+    owner @{HOME}/.cache/keyring-*/control rw,
+  }
+
+  /etc/legal r,
+  /etc/motd r,
+  @{run}/motd{,.dynamic}{,.new} rw,
+  @{run}/motd.d/ r,
+  @{run}/motd.d/* r,
+  owner @{HOME}/.cache/ w,
+  owner @{HOME}/.cache/motd.legal-displayed w,
+  /tmp/krb5cc* wk,
+  /tmp/ssh-[a-zA-Z0-9]*/ w,
+  /tmp/ssh-[a-zA-Z0-9]*/agent.[0-9]* wl,
+
+  / r,
+  /** r,
+  owner /** rwl,
+  /usr/lib/ssh/sshd-auth ix,
+  /usr/lib/ssh/sshd-session ix,
+  /usr/lib/ssh/sftp-server PUx,
+  /usr/libexec/ssh/sshd-auth ix,
+  /usr/libexec/ssh/sshd-session ix,
+  /usr/libexec/ssh/sftp-server PUx,
+
+  include if exists <local/fenrig-sshd>
+}

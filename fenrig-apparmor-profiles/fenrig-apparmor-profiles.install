@@ -50,6 +50,10 @@ If profiles remain loaded after removal, remove them explicitly:
   sudo apparmor_parser -R /etc/apparmor.d/fenrig-clamav-quarantine-gui
   sudo apparmor_parser -R /etc/apparmor.d/fenrig-clamav-scan-gui
   sudo apparmor_parser -R /etc/apparmor.d/fenrig-clamav-scan-quarantine-helper
+  sudo apparmor_parser -R /etc/apparmor.d/fenrig-cupsd
+  sudo apparmor_parser -R /etc/apparmor.d/fenrig-cups-browsed
+  sudo apparmor_parser -R /etc/apparmor.d/fenrig-avahi-daemon
+  sudo apparmor_parser -R /etc/apparmor.d/fenrig-smbd
   sudo apparmor_parser -R /etc/apparmor.d/fenrig-libreoffice
   sudo apparmor_parser -R /etc/apparmor.d/fenrig-evince
   sudo apparmor_parser -R /etc/apparmor.d/fenrig-gwenview

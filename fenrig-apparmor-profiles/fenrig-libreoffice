@@ -3,19 +3,20 @@ abi <abi/4.0>,
 include <tunables/global>
 
 profile libreoffice /usr/lib/libreoffice/program/soffice.bin {
-  include <abstractions/fenrig-document-common>
+  include <abstractions/fenrig-office-common>
   /etc/libreoffice/ r,
   /etc/libreoffice/** r,
   /etc/libreoffice/{bootstraprc,psprint.conf,sofficerc} r,
-  /usr/bin/{bash,gpg,gpgconf,gpgsm,paperconf} rix,
+  /usr/bin/{bash,paperconf} rix,
+  /usr/bin/gpg rPx -> libreoffice-gpg,
+  /usr/bin/lpr rix,
+  /usr/lib/libreoffice/program/{oosplash,senddoc,xpdfimport} rPx -> libreoffice-helper,
   /usr/lib/firefox/firefox Px -> firefox,
   /usr/lib/chromium/chromium Px -> chromium,
   /opt/google/chrome/chrome Px -> chrome,
   /usr/bin/cromite Px -> cromite,
   /usr/lib/thunderbird/thunderbird Px -> thunderbird,
-  /usr/bin/gwenview Px -> gwenview,
   /usr/bin/okular Px -> okular,
-  /usr/bin/evince Px -> evince,
   owner @{HOME}/.thunderbird/profiles.ini r,
   owner @{HOME}/.thunderbird/{cert9.db,pkcs11.txt} rwk,
   owner @{HOME}/.thunderbird/**/{cert9.db,pkcs11.txt} rwk,
@@ -27,10 +28,51 @@ profile libreoffice /usr/lib/libreoffice/program/soffice.bin {
   /usr/lib/libreoffice/** mrix,
   deny /usr/lib/libreoffice/** w,
   owner @{HOME}/.config/libreoffice/** rwk,
+  owner @{HOME}/.config/soffice.binrc rwl -> @{HOME}/.config/#[0-9]*,
+  owner @{HOME}/.config/soffice.binrc.* rwl -> @{HOME}/.config/#[0-9]*,
+  owner @{HOME}/.config/soffice.binrc.lock rwk,
   owner @{HOME}/.cache/libreoffice/** rwk,
+  owner @{HOME}/.cache/gstreamer-???/** rwk,
   owner @{HOME}/.config/qt6ct/qt6ct.conf r,
+  owner /var/spool/libreoffice/ r,
+  owner /var/spool/libreoffice/** rwk,
+  owner /{,var/}run/user/*/#[0-9]* rw,
+  owner /{,var/}run/user/*/soffice.bin*.slave-socket wl -> /{,var/}run/user/*/#[0-9]*,
   owner @{HOME}/Documents/** rwk,
   owner @{HOME}/Downloads/** rwk,
   owner @{HOME}/Desktop/** rwk,
   include if exists <local/fenrig-libreoffice>
+}
+
+# Debian keeps the splash/dispatch/import helpers confined instead of letting
+# them inherit the main office policy's helper permissions.
+profile libreoffice-helper {
+  include <abstractions/fenrig-office-common>
+
+  /usr/lib/libreoffice/program/{oosplash,senddoc,xpdfimport} mr,
+  /usr/lib/libreoffice/** mr,
+  /usr/bin/{bash,lpr,paperconf,xdg-open} rix,
+  owner @{HOME}/.cache/gstreamer-???/** rwk,
+  owner @{HOME}/.config/libreoffice/** rwk,
+  owner @{HOME}/.cache/libreoffice/** rwk,
+
+  /usr/lib/libreoffice/program/soffice.bin Px -> libreoffice,
+  include if exists <local/fenrig-libreoffice-helper>
+}
+
+# Debian's GPG child profile is kept separate so only LibreOffice's signing
+# path receives access to the user's GnuPG material. The generic office
+# abstraction intentionally continues to deny that material.
+profile libreoffice-gpg {
+  include <abstractions/base>
+  include <abstractions/gnupg>
+
+  /usr/bin/{gpg,gpgconf,gpgsm} mr,
+  /usr/lib/** mr,
+  /etc/gnupg/** r,
+  owner @{HOME}/.gnupg/** rwk,
+  owner @{run}/user/*/gnupg/S.gpg-agent{,.ssh} rw,
+  owner @{run}/user/*/gnupg/S.gpg-agent.extra rw,
+  owner @{run}/user/*/gnupg/S.gpg-agent.browser rw,
+  include if exists <local/fenrig-libreoffice-gpg>
 }

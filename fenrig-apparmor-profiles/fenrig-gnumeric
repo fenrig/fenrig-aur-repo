@@ -1,0 +1,20 @@
+# vim:syntax=apparmor
+abi <abi/4.0>,
+include <tunables/global>
+
+profile gnumeric /usr/bin/{gnumeric,gnumeric-1.12.62,ssconvert,ssdiff,ssgrep,ssindex} {
+  include <abstractions/fenrig-office-common>
+
+  /usr/bin/{gnumeric,gnumeric-1.12.62,ssconvert,ssdiff,ssgrep,ssindex} mr,
+  /usr/lib/gnumeric/** mr,
+  /usr/lib/goffice/** mr,
+  /usr/share/gnumeric/** r,
+  /usr/share/goffice/** r,
+
+  owner @{HOME}/.config/gnumeric/ rw,
+  owner @{HOME}/.config/gnumeric/** rwk,
+  owner @{HOME}/.cache/gnumeric/ rw,
+  owner @{HOME}/.cache/gnumeric/** rwk,
+
+  include if exists <local/fenrig-gnumeric>
+}

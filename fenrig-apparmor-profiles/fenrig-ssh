@@ -1,0 +1,51 @@
+# vim:syntax=apparmor
+abi <abi/4.0>,
+
+include <tunables/global>
+
+# Generic OpenSSH client profile. This is intentionally separate from sshd;
+# client credentials are available only to the client profile.
+profile /usr/bin/ssh flags=(attach_disconnected) {
+  include <abstractions/authentication>
+  include <abstractions/base>
+  include <abstractions/consoles>
+  include <abstractions/nameservice>
+  include <abstractions/openssl>
+  include <abstractions/ssl_certs>
+  include <abstractions/user-tmp>
+
+  network inet stream,
+  network inet6 stream,
+  network unix stream,
+
+  /usr/bin/ssh mr,
+  /usr/lib/ssh/ssh-keysign ix,
+  /usr/lib/ssh/ssh-pkcs11-helper ix,
+  /usr/lib/ssh/ssh-sk-helper ix,
+  /usr/bin/sftp ix,
+  /usr/bin/scp ix,
+
+  /etc/ssh/ssh_config r,
+  /etc/ssh/ssh_config.d/** r,
+  /etc/ssh/ssh_known_hosts r,
+  /etc/ssh/ssh_known_hosts2 r,
+  owner @{HOME}/.ssh/ r,
+  owner @{HOME}/.ssh/config r,
+  owner @{HOME}/.ssh/config.d/** r,
+  owner @{HOME}/.ssh/known_hosts{,2} rw,
+  owner @{HOME}/.ssh/*.pub r,
+  owner @{HOME}/.ssh/id_* r,
+  owner @{HOME}/.ssh/*.pem r,
+  owner @{HOME}/.ssh/*.key r,
+  owner @{HOME}/.ssh/*.sock rw,
+  owner @{HOME}/.ssh/authorized_keys{,2} r,
+  owner @{run}/user/*/ssh-agent.socket rw,
+  owner @{run}/user/*/gnupg/S.gpg-agent.ssh rw,
+  /tmp/ssh-* rwk,
+
+  # Interactive sessions and local commands run in the user's normal context.
+  /{usr/,}bin/{ba,da,}sh Uxr,
+  /{usr/,}bin/{csh,ksh,zsh,fish} Uxr,
+
+  include if exists <local/fenrig-ssh>
+}

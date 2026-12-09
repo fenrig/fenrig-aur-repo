@@ -1,6 +1,8 @@
 # vim:syntax=apparmor
 abi <abi/4.0>,
 
+include <abstractions/fenrig-user-application>
+
 # Read-only runtime introspection needed by modern desktop applications and
 # their sandboxes. The PROC rule is owner-scoped; cgroup and kernel metadata
 # are non-secret system state and are read-only.
@@ -31,9 +33,6 @@ owner @{PROC}/@{pid}/coredump_filter w,
 /opt/cuda/ mr,
 /opt/cuda/** mr,
 /etc/java-openjdk/security/java.security r,
-/usr/bin/gpgconf rix,
-/usr/bin/gpg rix,
-/usr/bin/gpgsm rix,
 /usr/bin/ldd rix,
 /usr/bin/ r,
 /{usr/,}lib/ld-linux*.so.* rix,

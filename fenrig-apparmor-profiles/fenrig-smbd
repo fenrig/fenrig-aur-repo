@@ -1,0 +1,75 @@
+# vim:syntax=apparmor
+abi <abi/4.0>,
+include <tunables/global>
+
+# Arch adaptation of the current upstream smbd policy. Arch places the
+# daemons in /usr/bin and Samba helpers in /usr/lib/samba/samba.
+profile /usr/bin/smbd flags=(attach_disconnected) {
+  include <abstractions/authentication>
+  include <abstractions/base>
+  include <abstractions/consoles>
+  include <abstractions/cups-client>
+  include <abstractions/nameservice>
+  include <abstractions/samba>
+  include <abstractions/user-tmp>
+  include <abstractions/wutmp>
+
+  capability audit_write,
+  capability chown,
+  capability dac_override,
+  capability dac_read_search,
+  capability fowner,
+  capability lease,
+  capability net_bind_service,
+  capability setgid,
+  capability setuid,
+  capability sys_admin,
+  capability sys_resource,
+  capability sys_tty_config,
+
+  signal send set=term peer=/usr/bin/smbd,
+
+  / r,
+  /etc/mtab r,
+  /etc/netgroup r,
+  /etc/printcap r,
+  /etc/samba/* rwk,
+  @{PROC}/@{pid}/mounts r,
+  @{PROC}/sys/kernel/core_pattern r,
+
+  /usr/lib/samba/vfs/*.so mr,
+  /usr/lib/samba/auth/*.so mr,
+  /usr/lib/samba/charset/*.so mr,
+  /usr/lib/samba/gensec/*.so mr,
+  /usr/lib/samba/pdb/*.so mr,
+  /usr/lib/samba/idmap/*.so mr,
+  /usr/lib/samba/nss_info/*.so mr,
+  /usr/lib/samba/krb5/*.so mr,
+  /usr/lib/samba/service/*.so mr,
+  /usr/lib/samba/{,samba/}samba-bgqd Px -> samba-bgqd,
+  /usr/lib/samba/{,samba/}samba-dcerpcd Px -> samba-dcerpcd,
+  /usr/share/samba/** r,
+  /usr/share/samba/codepages/{lowcase,upcase,valid}.dat r,
+  /usr/bin/smbldap-useradd Px,
+
+  /usr/bin/smbd mr,
+  /var/cache/samba/** rwk,
+  /var/{cache,lib}/samba/printing/printers.tdb mrw,
+  /var/lib/nscd/netgroup r,
+  /var/lib/samba/** rwk,
+  /var/lib/sss/pubconf/kdcinfo.* r,
+  @{run}/dbus/system_bus_socket rw,
+  @{run}/{,samba/}smbd.pid rwk,
+  @{run}/samba/** rk,
+  @{run}/samba/ncalrpc/ rw,
+  @{run}/samba/ncalrpc/** rw,
+  @{run}/samba/winbindd/pipe rw,
+  /var/spool/samba/** rw,
+  @{HOMEDIRS}/** lrwk,
+  /var/lib/samba/usershares/{,**} lrwk,
+
+  # Site-specific share rules can be supplied without modifying this file.
+  include if exists <samba/smbd-shares>
+  include if exists <local/fenrig-smbd-shares>
+  include if exists <local/fenrig-smbd>
+}

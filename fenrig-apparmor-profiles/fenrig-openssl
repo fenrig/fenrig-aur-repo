@@ -1,0 +1,21 @@
+# vim:syntax=apparmor
+abi <abi/4.0>,
+
+include <tunables/global>
+
+# Generic OpenSSL command-line profile. The upstream abstractions provide
+# system crypto configuration and trust-store access.
+profile /usr/bin/openssl flags=(attach_disconnected) {
+  include <abstractions/base>
+  include <abstractions/openssl>
+  include <abstractions/ssl_certs>
+  include <abstractions/user-tmp>
+
+  /usr/bin/openssl mr,
+  /usr/lib/engines*/** mr,
+  /usr/lib/ossl-modules/** mr,
+  owner @{HOME}/** rwk,
+  /tmp/openssl-* rwk,
+
+  include if exists <local/fenrig-openssl>
+}

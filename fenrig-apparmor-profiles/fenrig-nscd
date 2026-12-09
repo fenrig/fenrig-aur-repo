@@ -1,0 +1,42 @@
+# vim:syntax=apparmor
+abi <abi/4.0>,
+
+include <tunables/global>
+
+# Arch adaptation of the upstream nscd policy.
+profile /usr/bin/nscd flags=(attach_disconnected) {
+  include <abstractions/base>
+  include <abstractions/consoles>
+  include <abstractions/nameservice>
+  include <abstractions/ssl_certs>
+
+  deny capability block_suspend,
+  capability net_bind_service,
+  capability setgid,
+  capability setuid,
+
+  /etc/machine-id r,
+  /etc/netgroup r,
+  /etc/nscd.conf r,
+  /usr/bin/nscd rmix,
+  @{run}/.nscd_socket wl,
+  @{run}/nscd/ rw,
+  @{run}/nscd/db* rwl,
+  @{run}/nscd/socket wl,
+  @{run}/nslcd/socket rw,
+  /{var/cache,var/db,var/lib,var/run,run}/nscd/{passwd,group,services,hosts,netgroup} rw,
+  @{run}/{nscd/,}nscd.pid rwl,
+  /var/lib/libvirt/dnsmasq/ r,
+  /var/lib/libvirt/dnsmasq/*.status r,
+  /var/log/nscd.log rw,
+  @{PROC}/@{pid}/cmdline r,
+  @{PROC}/@{pid}/fd/ r,
+  @{PROC}/@{pid}/fd/* r,
+  @{PROC}/@{pid}/mounts r,
+
+  /{etc,run,run/host,/usr/lib}/userdb/ r,
+  /{etc,run,run/host,/usr/lib}/userdb/*.{user,user-privileged,group,group-privileged} r,
+  @{run}/systemd/notify w,
+
+  include if exists <local/fenrig-nscd>
+}

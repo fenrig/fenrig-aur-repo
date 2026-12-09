@@ -1,7 +1,7 @@
 # Maintainer: Fenrig
 pkgname=fenrig-apparmor-profiles
 pkgver=0.1.1
-pkgrel=7
+pkgrel=25
 pkgdesc='Restrictive AppArmor policies for common Plasma desktop applications'
 arch=('any')
 url='https://github.com/fenrig/fenrig-aur-repo'
@@ -14,6 +14,10 @@ optdepends=(
   'pcsclite: PC/SC daemon used by the Belgian eID middleware'
   'clamav-lazy: ClamAV native-messaging scanner integration'
   'libreoffice-fresh: office executable covered by the LibreOffice policy'
+  'wps-office: WPS Office executables covered by the WPS Office policy'
+  'abiword: AbiWord executable covered by the AbiWord policy'
+  'gnumeric: Gnumeric and spreadsheet helper executables covered by the Gnumeric policy'
+  'calligra: Calligra Words, Sheets, and Stage executables covered by the Calligra policy'
   'evince: optional PDF viewer executable covered by the Evince policy'
   'gwenview: image viewer executable covered by the Gwenview policy'
   'okular: document viewer executable covered by the Okular policy'
@@ -28,12 +32,18 @@ optdepends=(
   'mumble: Mumble executable covered by the Mumble policy'
   'transmission-qt: optional Qt torrent client executable covered by the Transmission policy'
   'mpv: mpv media player executable covered by the mpv policy'
+  'vlc: VLC media player executable covered by the VLC policy'
+  'ffmpeg: FFmpeg and FFprobe executables covered by their media policies'
   'yt-dlp: YouTube and other video-site extraction helper used by mpv'
   'lutris: broad Lutris game launcher and runtime policy'
   'electron: optional system Electron runtime policy; applies to all apps using that runtime'
   'discord: optional Discord executable policy'
   'steam: broad compatibility profile for the Steam client and Proton games'
   'wine-staging: broad compatibility profile for Wine applications'
+  'cups: CUPS daemon covered by the CUPS AppArmor policy'
+  'cups-browsed: remote printer discovery daemon covered by the cups-browsed policy'
+  'avahi: Avahi daemon covered by the Avahi AppArmor policy'
+  'samba: SMB daemon covered by the Samba AppArmor policy'
 )
 checkdepends=('apparmor')
 install='fenrig-apparmor-profiles.install'
@@ -41,6 +51,10 @@ source=(
   'fenrig-firefox'
   'fenrig-thunderbird'
   'fenrig-libreoffice'
+  'fenrig-wps-office'
+  'fenrig-abiword'
+  'fenrig-gnumeric'
+  'fenrig-calligra'
   'fenrig-evince'
   'fenrig-gwenview'
   'fenrig-okular'
@@ -56,6 +70,9 @@ source=(
   'fenrig-transmission-qt'
   'fenrig-mpv'
   'fenrig-mpv-yt-dlp'
+  'fenrig-vlc'
+  'fenrig-ffprobe'
+  'fenrig-ffmpeg'
   'fenrig-lutris'
   'fenrig-electron'
   'fenrig-discord'
@@ -69,6 +86,7 @@ source=(
   'fenrig-kde-state-common'
   'fenrig-plasma-browser-common'
   'fenrig-document-common'
+  'fenrig-office-common'
   'fenrig-electron-common'
   'fenrig-chromium-common'
   'fenrig-compat-common'
@@ -87,10 +105,33 @@ source=(
   'README.md'
   'runtime-check.sh'
   'LICENSE'
+  'fenrig-cupsd'
+  'fenrig-cups-browsed'
+  'fenrig-avahi-daemon'
+  'fenrig-smbd'
+  'fenrig-nmbd'
+  'fenrig-winbindd'
+  'fenrig-samba-bgqd'
+  'fenrig-samba-dcerpcd'
+  'fenrig-samba-rpcd'
+  'fenrig-samba-rpcd-classic'
+  'fenrig-samba-rpcd-spoolss'
+  'fenrig-dnsmasq'
+  'fenrig-ntpd'
+  'fenrig-nscd'
+  'fenrig-sshd'
+  'fenrig-git'
+  'fenrig-ssh'
+  'fenrig-openssl'
+  'fenrig-user-application'
 )
 sha512sums=('48a9cf0018880f28972bfc45b0801c6c854b7a1429dcd2e50afc8cb9bf7cbf1a7c5c99d6656899808f0bc051586e58cae24cf091aabc3da91d4ea862ce8345eb'
-            '6867dfd5e410a7b500e1175a260fbb3be083b3927616733f9f16fd80d6bc555eee32223c8e49fb79bf824e36dcd794fa2e1dc22bcea01f99dfb8e69b13da953d'
-            '55f55945ee4e407c04740e8500c9a599f667254ac72b9e30de3c314cbc1844c17478a868f05fb98a5b138c341d4c823023ba75ec2afb89d21726bf627ca0b0e2'
+            '803eec0c83f9d7acd1e0246545757f1329d340b64ccad8f18937659658e9ed602f95eac266a5ea3b9782e8344cd8b8a9ee011fb840b79d19c199713376d732cf'
+            '319247ece9b9d48675c717d6a2db2fb561022c0023b20e75e9472ce750356acf943581cc68ecad2a09ce0099cd525f98a672b0b18e4388ac375add86480a4451'
+            '30a9c22b107bfe1646393c18f3fd236da3dc20ab13518a31b3268672151f3188f780ab0d4b7dbb89b750a511bd8ecaceac64c31ac6629235061d38415c9899cc'
+            '2cb68562b9f93330f85dae1e0d3bd5d00d36ff0e90e91196dc83257eb076d2d3de2bd0c3230c1a5504c5646f85cad29e7858d25dc6bf5f44d86615b25df0bcbb'
+            '761693e1e8197aabdc3cde9d066d378adb553f30a6feeed6dd656ad3b88ab462ca0e30d5ef76c6fce047f4215e162491d5e61b2f1f990c7213c8283f40655db5'
+            '388dd40dc672e248c4b72a25b5be1aa908e069cdf53049cceec7ff5c4c0b1686b360d4a6d15f0d25103cb390bb07130f2edc6e1fec0958948648e3105b3e4479'
             'd3b4e890c599e4c92045077dc6952d6a4290f66e148583863af705214a0024437c7f039f30f05b449757f4a34c92ad1a6989ca4fce577cdf5356c5b59cbf3ba9'
             '7c34c288ffa5e25e32e6de7152226244e975d6d034a2dbff1d90a269e87da0c34c663e51d3c61c627c9235638de556813b25f462e88357836e6eef8252f1b0cd'
             '1f29dfc7f79934c055f4e9831ffd9d49c9f47469c6b72234df0a7e0595bc98868065bdf8ac49a4e734e7dea054fba718698e1c4f659d52c8bf0ab2a23d90cb82'
@@ -106,6 +147,9 @@ sha512sums=('48a9cf0018880f28972bfc45b0801c6c854b7a1429dcd2e50afc8cb9bf7cbf1a7c5
             'b003a2b381496022b57389e1b5df4ae058698749bdd31ee0f683706aa6dc92b0fb4d8840a5da4743559396a4eafb853068bc099e70cc4046f130d639f324b8db'
             'b4b7377ec59e88c6c4cac3a3c11e904799a6febeac53198c1519b22387b2334f9b8f065495af8909f982ceeb6195c963264b987151cbe3521573c3e825c1305b'
             'b3c91d7b1f8c188f910a2d7dcc4b683a95ce657bccaf5f881587c37972c463afc9d4929dd3401ab3c9fd5468f8215faa2a69be6e754b5e5769b581a65e0bd41b'
+            '1296e184b3a86ec28e8bac8b69a1d098cd1f8c3addcfccaaeee730f4c228ec2c23896fafcbf736b4f41f861f99f70a4311bada4fab1629086c3dc8bd65845d44'
+            '372675a49c1d4a79d1fa3ba71b5d5d99777b8f4d77b01e33157cf185b1f480ce9bf74dfb1dcbab034d48df6067aca9e069003f2e98c581ff6540496216c683f9'
+            'd4729afd55ad44c39e209344ab374361f5f603bdf853b04b650d2ffe83147fa9879006ada5ee66d995f67a35c0b9f48765e40ed4561a5645417c0b56270898b9'
             '15b8ec27ee5255bc75d60f0098ed30434f5b7f5d0bea053561b005be49e2b8278f5ddc0f7509dd83da017c478513980ee9b9a42d5758baa10c963617d5308113'
             '678216f023bd4b30c8baeed07e4edd9a87cef468ee22f16cdf70f9af554ee5668dab882117e9d3959f63f5b649e30e58fad3a55005d23877a573bcdc1c9815ff'
             '7edeefff8a206f69d1b49e94245ca721c90320588b89e1ae119a067a608f214db94e065139c6b99e3c6926c5ff7b74423ad629193c15e48e50a2e956cf27b372'
@@ -114,11 +158,12 @@ sha512sums=('48a9cf0018880f28972bfc45b0801c6c854b7a1429dcd2e50afc8cb9bf7cbf1a7c5
             '37a69a9010c5d7397a371e936062c28b6f2aff176946bf15020d3759e58d09bc663a27b975667e8d0f7fb21b1b7583fb74b8c7fcbc5785fde98b7972c3de2e48'
             '16adea023e3ccdf6daa7a6a1e3987c237b35c7d37ebb3ba838575a20cc9fb8b0fee36ea721873c13613b37b7dca8cd9d93e2bae7600ba172a54251bebe36c8a0'
             '6e59022ac01b8d1546af234cce3b1e7438f717a94b9a3935a3c2936488f11075df165b74c861eee998254eb70dbec0afaddc76c3e6a619758019fd0dae45ac6e'
-            'f304f0269b3ee977a8cb3cf2f5d127f85f4a8405057a0c2a9842b98380f3ef60dce6d908fcbac57a05d316a87f5bc851bc1d541c1e95f487564dadbc6a2abefc'
+            '805d91c46af4a014a6b0fdaeda3cd26627b4343150a351acbf7b92f41b9d297711cecd680c27c9bb31799764750c47506907707f0f661d001aa5af260a499f55'
             '929b9ddb7ca06b0440b8ad6fd9c1e07986381922414736fb61d8305f9e9ec79fb47499bc9d1f7b5f493e4bbf3b8473d911d09216d8bdf992a7f6b5fe243bcab0'
             'ccf3b1aca2cdded9dd31ae8911e270579043aff94eaa5d88a2520423ce7b3ef5d6aea63d62b5a918ae6e16f3312c6eeece3a0ae2a93e49523e762572c4a7f8c7'
             '34eec6c331cd7c8715f18e4c0eb56c63fce2dfc1c73428807e45d5c602c1fa8876fe45b0a5d5a0f6c99fcf064feb2df6e685299cb22a337104ca6387d70b9e4e'
             'e3fe37b3e1074fe3400d75e408720af2ddd903afae0c8648b7174a5bdd76fee2aecc3a905a94467f951ef497827d22622de232662c4804fbac61674543d4e70c'
+            'a609882ad55114202b96b23cf8e0994c10aaf0be82d37fcbca9db0ea8b36c0e28343933769a8fc5b8d54b74e6150c929554de5fa811ea674b8174b3e95931c05'
             'fdaa647ea903e6b99051c30c26f814daa6bdc750a8cb2f82a64eb45616aea481ba4311c65d25774345c503c3de9ee162fcc11c18862813258e344b36b5f79e1b'
             'c7caeafbfe6416cbe7bec9301b5d5db1d351f6ccdbc36ed2f08032a3f0b0f5ab9a7252c819a48ab59cc6d2475031fec93d70ae8a611c875bc1e029356ef582e8'
             '1e8bd1c431f067b927ac83e3ba5b170efdb97595155b9ca794911ef5cc2fc152f09826ba031b58bb1e703b479d67fb08a8fc69fcc0f3b31f6b7c1e9bcca3c303'
@@ -131,29 +176,60 @@ sha512sums=('48a9cf0018880f28972bfc45b0801c6c854b7a1429dcd2e50afc8cb9bf7cbf1a7c5
             '002832a1fe0923bc92c3699563bb097ad1ecf162f27a3e98638a1cd0f1995138eda41516c5c09532def4d601f5f80708ec4575dbed60b229b93378dcd7a422d7'
             '98cf11acad010993035d64e40f2591a61e5ec2d79a485b77a18552b54e1a07f83d13839852a11d75b541d47c313766a105d89d9de61df59f1c6993f46e00f580'
             'a37d12950f6690319e8c4218fb51f60c5eab4d86ec000390962d8a0edfbf9a96bb89ec36b397ddb950aa44dc255f7816168e63355fdacd287820410d77ead376'
-            'c2048968f07c4dadbbfd6ecdd07e527c7abef9d9572078f5252de31755208835dd9d1f9fb981138dac3b5d3bfba54cd7d04b5522717e223b5645890d9251d7fc'
-            '3ffb1d75669770dcf0031f2b8781626acb3c4500143cdf1d651f3417459f7b10a479e42e8d747b9c4da83b67280a7b748e64ccb86ea6457b0555d305584186dd'
-            '17d6f07d50fe0360fa1065bbd38d8260f7b3ed761b20dab0f97c1eb83089af0bfe132dbc0913676729b0ca84ff6c2a52be80c4ca7d05fde5147ec9ac53d5e196'
-            '71b4bc979a0ea10914e51f6193893e061bd5fca7a9e09e1718932299154d32360411ffce2c4e68eef1900d4a3264aedbc5055b901e2e5c04438b1e733cd7459e'
-            '26218f7840d901c80aa9d303d3376403b56bb0d48b071d3e2d82c6e93886229b3abf56dae16f5f898e39e941760f457d760eaef65a3dd8d5778dcaeb7894e68b'
-            '5fcf0a3325d64e27063c0c07bc2017d00fd060f5b070c1d59888c072197ba661acdc074087d55895186264456f49d26a801554468d0e76a2a8b21eb300d92027')
+            '41d989505a02cb19a6030a051f1da148aafaf0f1ad02bb0d8dc24adb91961aa71f84a1a581d57f98a8e06551290d4a759268ffb67f25d5e103fb397a8b7894be'
+            '535e5844048a9bce8c03ea3e9ff6f5d2eb1da6811bd5539a4c577c09c705fc83ac9660b19be42e59b42a56b1f7379da1208d7e5e5c90fbdedee5b64eb08fe958'
+            '26ef375098caacb2c350c4497794a78f7d019c43baee2dd40b01a85f5ee746dfbf520ff8b808df5fc7f0dcaca973f5b5f333fe8d9bd0d29af92a6ff02a867fce'
+            '8cb30a4cc1651fdf88e6a43b0af3199b965df85ab539d14cfa9cb45c1ee4131558697003725a9c41254bab524db4760a2ba24e52f18b4d2b64d587f268b204c5'
+            '2be0571a9aa20c21e6338b58e41019f52e004218c8730c123244f1d00da180b433a34da23a63b51e21812b742d5d6f696896a8f8fd455902db28384e1f2bb1d5'
+            '5fcf0a3325d64e27063c0c07bc2017d00fd060f5b070c1d59888c072197ba661acdc074087d55895186264456f49d26a801554468d0e76a2a8b21eb300d92027'
+            '13a82174bca5eedc7267f69bbd939f7c29011e57f19dfb87655fd882b6c47a3ef7c78e16002ee7a1c90fb4fd426cce3015814802e5002a31c0656a5d24df87ea'
+            'e7926e164a453f0c4e10cfc7de9502d6e83221e21d1cb0537b2376be994411214f45de116e3955b5e781b05b73d9a1d58940a67e52cd7d3c747d6594c928963f'
+            'cce6a81781aa00742b65544fa0d58ea13f6275357d377d0ca8b4751c2de96def12ed98b8676db1ddec8335711909d64081d1527102f7a4c75fc00e561b02195d'
+            '1738272315890a93fe24dfc77e1dda6f4a2f3366d6851f017d600cbf1a1c9e8502bd921590736d02b260aa62a769de6cfd7c821738fcd8662c292d8758d19e6d'
+            '278c33f46e5092f4cc7de409c10d82bc6ac207dab1099f9c2de3bf3e7b175ea073240d8c4124c9d1a3b58e73093ca280ef68ed99ecea1d9dee387b8b5036befb'
+            '44e0bfff9839a6f49b8d906b0bfbb5d95eefe63152f843fbe5dbfcc9e5262e517f652002410e8890fb8d15d8f32fc5e8f00b1b85e34f5a655bc29054b79dac85'
+            '94dbf9e392a8d8a4e27626865d2a7195eec5fc43b3c66bcfdf6ca420a8f1fed22cd850a260e47438f94a0754c5e33e9f15c44e220eeead71ced6d63bff014be9'
+            '36d53c56a615df5986e3d7ba2bcf88f25fbe469f96e4df988cfa8cea4a6dc3c6d09f065d543807a815096cf1dae8e7885ceb4b0e704813b627569a734f56383b'
+            '97768aaf0d62ef39c7db58b29e160b3178b45650c7094de6055b48d5cba3673600a30e069051e0d90ebef0c20a23cf3b1afa39b8199678a59c99e1331ca3f5d6'
+            '3cb4102c2a426f49dc6d5cf454ee30283a981d2a8c1aa86dd0e85d93060606849f93efc04a07d9f2a9c9b233dff41d97240298acdf71393e231ed9cbe8f098d1'
+            '746d6c19e1d983325b27fd435d327aa9a062f4ae1e42c03116c4a85255cf9b1a06f1c312cecff7693d1bbf0f98e1d5107b1b962fbb8b97fa351d789503907ee7'
+            '8a9aef693ef7d9ba8e95e521975cf872bb282cfef394eb999ed2896e527326869a03745f5f9dc8ef36defc699ad674949e8e0efecb3d970f3bce55eb31c1a37d'
+            '06089d9cc4db99258b525ec0fd5215b88ecfee99ed0fccc5fe1362147424e7844b957a52e4cdaabecdf31ccbbfb0b1440f215090a77dfb4479327f9b84a18492'
+            'ccea1526367e1e6a5805ffd4a66227a0cc8c230c3525b4dba75d4e7ac1ced3d74620b2200e15d96f1133af76ad0f74b3376dcc4e44a513d1ad2c68be285550c8'
+            'bdc0cb0b1bb80297cc6e5941c25ed0391e39ed17349ee50d379eccc3937abd22e5a1745d5b756ebd7c0a7d9f4fa78392ce33b954b0ac06405699d47395739b37'
+            '4d23378e67d0f71cef6d58da4c4ac0e186d940988967e51ea097cd702e5f96ef98bd39213a20ec5333f4bf795c3e3036f60ae3704278b1b6b9e23d9baed3b7e9'
+            'a102113a1f1d87f4103c24ab21d4a1c39a2b37067a17c6cd2c932f812e3d32e1e67c37bea244c9429b5b8f49afae1676e7cb79a91e3d0a8938fb5816db9924ea'
+            '1898571c17026a9e4bfbaae2160d0c45b666a3603b21eaa11ba48875a9c17d3e355e4725537760ec79cca64f6beacca27fd64ede2322a2208abe74a40fd0df80'
+            'cf73170706bde81de1f2ecf8d67562c57d3d24a926266a74bf61af1c7de5f11b5e6a715912903ac4370857977ecee76658e86616b829bc1418b3f83d55fe81fe')
 
 check() {
   local checkdir profile
   local profiles=(
-    fenrig-bwrap fenrig-firefox fenrig-thunderbird fenrig-libreoffice
+    fenrig-bwrap fenrig-firefox fenrig-thunderbird fenrig-libreoffice fenrig-wps-office
+    fenrig-abiword fenrig-gnumeric fenrig-calligra
     fenrig-evince fenrig-gwenview fenrig-okular fenrig-ark fenrig-spectacle
     fenrig-chromium fenrig-chrome fenrig-cromite fenrig-wowup-cf fenrig-ferdium fenrig-mumble
-    fenrig-transmission-qt fenrig-mpv fenrig-mpv-yt-dlp fenrig-lutris fenrig-electron fenrig-discord
+    fenrig-transmission-qt fenrig-mpv fenrig-mpv-yt-dlp fenrig-vlc fenrig-ffprobe fenrig-ffmpeg
+    fenrig-lutris fenrig-electron fenrig-discord
     fenrig-steam fenrig-wine fenrig-stremio-enhanced fenrig-clamav-native fenrig-clamav-quarantine-gui
-    fenrig-clamav-scan-gui fenrig-clamav-scan-quarantine-helper
+    fenrig-clamav-scan-gui fenrig-clamav-scan-quarantine-helper fenrig-cupsd
+    fenrig-cups-browsed
+    fenrig-avahi-daemon
+    fenrig-smbd fenrig-nmbd fenrig-winbindd
+    fenrig-samba-bgqd fenrig-samba-dcerpcd fenrig-samba-rpcd
+    fenrig-samba-rpcd-classic fenrig-samba-rpcd-spoolss
+    fenrig-dnsmasq
+    fenrig-ntpd fenrig-nscd
+    fenrig-sshd
+    fenrig-git fenrig-ssh fenrig-openssl
   )
   local abstractions=(
     fenrig-browser-common fenrig-sandbox-common fenrig-runtime-common
     fenrig-removable-common fenrig-kde-state-common fenrig-plasma-browser-common
-    fenrig-document-common fenrig-electron-common fenrig-chromium-common
+    fenrig-document-common fenrig-office-common fenrig-electron-common fenrig-chromium-common
     fenrig-compat-common fenrig-gpu-common fenrig-gpu-wrappers-common
     fenrig-game-input-common fenrig-eid-common fenrig-tablet-common
+    fenrig-user-application
   )
 
   checkdir=$(mktemp -d)
@@ -179,6 +255,10 @@ package() {
   install -Dm644 "$srcdir/fenrig-firefox" "$pkgdir/etc/apparmor.d/fenrig-firefox"
   install -Dm644 "$srcdir/fenrig-thunderbird" "$pkgdir/etc/apparmor.d/fenrig-thunderbird"
   install -Dm644 "$srcdir/fenrig-libreoffice" "$pkgdir/etc/apparmor.d/fenrig-libreoffice"
+  install -Dm644 "$srcdir/fenrig-wps-office" "$pkgdir/etc/apparmor.d/fenrig-wps-office"
+  install -Dm644 "$srcdir/fenrig-abiword" "$pkgdir/etc/apparmor.d/fenrig-abiword"
+  install -Dm644 "$srcdir/fenrig-gnumeric" "$pkgdir/etc/apparmor.d/fenrig-gnumeric"
+  install -Dm644 "$srcdir/fenrig-calligra" "$pkgdir/etc/apparmor.d/fenrig-calligra"
   install -Dm644 "$srcdir/fenrig-evince" "$pkgdir/etc/apparmor.d/fenrig-evince"
   install -Dm644 "$srcdir/fenrig-gwenview" "$pkgdir/etc/apparmor.d/fenrig-gwenview"
   install -Dm644 "$srcdir/fenrig-okular" "$pkgdir/etc/apparmor.d/fenrig-okular"
@@ -193,6 +273,9 @@ package() {
   install -Dm644 "$srcdir/fenrig-transmission-qt" "$pkgdir/etc/apparmor.d/fenrig-transmission-qt"
   install -Dm644 "$srcdir/fenrig-mpv" "$pkgdir/etc/apparmor.d/fenrig-mpv"
   install -Dm644 "$srcdir/fenrig-mpv-yt-dlp" "$pkgdir/etc/apparmor.d/fenrig-mpv-yt-dlp"
+  install -Dm644 "$srcdir/fenrig-vlc" "$pkgdir/etc/apparmor.d/fenrig-vlc"
+  install -Dm644 "$srcdir/fenrig-ffprobe" "$pkgdir/etc/apparmor.d/fenrig-ffprobe"
+  install -Dm644 "$srcdir/fenrig-ffmpeg" "$pkgdir/etc/apparmor.d/fenrig-ffmpeg"
   install -Dm644 "$srcdir/fenrig-lutris" "$pkgdir/etc/apparmor.d/fenrig-lutris"
   install -Dm644 "$srcdir/fenrig-electron" "$pkgdir/etc/apparmor.d/fenrig-electron"
   install -Dm644 "$srcdir/fenrig-discord" "$pkgdir/etc/apparmor.d/fenrig-discord"
@@ -207,6 +290,7 @@ package() {
   install -Dm644 "$srcdir/fenrig-kde-state-common" "$pkgdir/etc/apparmor.d/abstractions/fenrig-kde-state-common"
   install -Dm644 "$srcdir/fenrig-plasma-browser-common" "$pkgdir/etc/apparmor.d/abstractions/fenrig-plasma-browser-common"
   install -Dm644 "$srcdir/fenrig-document-common" "$pkgdir/etc/apparmor.d/abstractions/fenrig-document-common"
+  install -Dm644 "$srcdir/fenrig-office-common" "$pkgdir/etc/apparmor.d/abstractions/fenrig-office-common"
   install -Dm644 "$srcdir/fenrig-electron-common" "$pkgdir/etc/apparmor.d/abstractions/fenrig-electron-common"
   install -Dm644 "$srcdir/fenrig-chromium-common" "$pkgdir/etc/apparmor.d/abstractions/fenrig-chromium-common"
   install -Dm644 "$srcdir/fenrig-compat-common" "$pkgdir/etc/apparmor.d/abstractions/fenrig-compat-common"
@@ -215,10 +299,29 @@ package() {
   install -Dm644 "$srcdir/fenrig-game-input-common" "$pkgdir/etc/apparmor.d/abstractions/fenrig-game-input-common"
   install -Dm644 "$srcdir/fenrig-eid-common" "$pkgdir/etc/apparmor.d/abstractions/fenrig-eid-common"
   install -Dm644 "$srcdir/fenrig-tablet-common" "$pkgdir/etc/apparmor.d/abstractions/fenrig-tablet-common"
+  install -Dm644 "$srcdir/fenrig-user-application" "$pkgdir/etc/apparmor.d/abstractions/fenrig-user-application"
   install -Dm644 "$srcdir/fenrig-clamav-native" "$pkgdir/etc/apparmor.d/fenrig-clamav-native"
   install -Dm644 "$srcdir/fenrig-clamav-quarantine-gui" "$pkgdir/etc/apparmor.d/fenrig-clamav-quarantine-gui"
   install -Dm644 "$srcdir/fenrig-clamav-scan-gui" "$pkgdir/etc/apparmor.d/fenrig-clamav-scan-gui"
   install -Dm644 "$srcdir/fenrig-clamav-scan-quarantine-helper" "$pkgdir/etc/apparmor.d/fenrig-clamav-scan-quarantine-helper"
+  install -Dm644 "$srcdir/fenrig-cupsd" "$pkgdir/etc/apparmor.d/fenrig-cupsd"
+  install -Dm644 "$srcdir/fenrig-cups-browsed" "$pkgdir/etc/apparmor.d/fenrig-cups-browsed"
+  install -Dm644 "$srcdir/fenrig-avahi-daemon" "$pkgdir/etc/apparmor.d/fenrig-avahi-daemon"
+  install -Dm644 "$srcdir/fenrig-smbd" "$pkgdir/etc/apparmor.d/fenrig-smbd"
+  install -Dm644 "$srcdir/fenrig-nmbd" "$pkgdir/etc/apparmor.d/fenrig-nmbd"
+  install -Dm644 "$srcdir/fenrig-winbindd" "$pkgdir/etc/apparmor.d/fenrig-winbindd"
+  install -Dm644 "$srcdir/fenrig-samba-bgqd" "$pkgdir/etc/apparmor.d/fenrig-samba-bgqd"
+  install -Dm644 "$srcdir/fenrig-samba-dcerpcd" "$pkgdir/etc/apparmor.d/fenrig-samba-dcerpcd"
+  install -Dm644 "$srcdir/fenrig-samba-rpcd" "$pkgdir/etc/apparmor.d/fenrig-samba-rpcd"
+  install -Dm644 "$srcdir/fenrig-samba-rpcd-classic" "$pkgdir/etc/apparmor.d/fenrig-samba-rpcd-classic"
+  install -Dm644 "$srcdir/fenrig-samba-rpcd-spoolss" "$pkgdir/etc/apparmor.d/fenrig-samba-rpcd-spoolss"
+  install -Dm644 "$srcdir/fenrig-dnsmasq" "$pkgdir/etc/apparmor.d/fenrig-dnsmasq"
+  install -Dm644 "$srcdir/fenrig-ntpd" "$pkgdir/etc/apparmor.d/fenrig-ntpd"
+  install -Dm644 "$srcdir/fenrig-nscd" "$pkgdir/etc/apparmor.d/fenrig-nscd"
+  install -Dm644 "$srcdir/fenrig-sshd" "$pkgdir/etc/apparmor.d/fenrig-sshd"
+  install -Dm644 "$srcdir/fenrig-git" "$pkgdir/etc/apparmor.d/fenrig-git"
+  install -Dm644 "$srcdir/fenrig-ssh" "$pkgdir/etc/apparmor.d/fenrig-ssh"
+  install -Dm644 "$srcdir/fenrig-openssl" "$pkgdir/etc/apparmor.d/fenrig-openssl"
   install -Dm755 "$srcdir/fenrig-apparmor-profiles-reload" "$pkgdir/usr/lib/fenrig-apparmor-profiles/reload"
   install -Dm644 "$srcdir/fenrig-apparmor-profiles.hook" "$pkgdir/usr/share/libalpm/hooks/fenrig-apparmor-profiles.hook"
   install -Dm644 "$srcdir/README.md" "$pkgdir/usr/share/doc/$pkgname/README.md"

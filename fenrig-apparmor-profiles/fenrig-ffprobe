@@ -1,0 +1,48 @@
+# vim:syntax=apparmor
+abi <abi/4.0>,
+include <tunables/global>
+
+profile ffprobe /usr/bin/ffprobe {
+  include <abstractions/fenrig-removable-common>
+  include <abstractions/fenrig-runtime-common>
+  include <abstractions/fenrig-gpu-common>
+  include <abstractions/base>
+  include <abstractions/nameservice>
+  include <abstractions/openssl>
+
+  network inet stream,
+  network inet6 stream,
+  network inet dgram,
+  network inet6 dgram,
+
+  /etc/{,ssl/} r,
+  /etc/{hosts,resolv.conf,nsswitch.conf,localtime,timezone,mime.types} r,
+  /etc/ssl/certs/** r,
+  /usr/bin/ffprobe mr,
+  /usr/lib/** mr,
+  /usr/share/{,**} r,
+
+  owner @{PROC}/@{pid}/** r,
+  owner @{PROC}/@{pid}/oom_score_adj w,
+  owner /{dev,run,var/run}/shm/** rwk,
+  owner /tmp/** rwk,
+  owner /var/tmp/** rwk,
+
+  owner @{HOME}/.cache/ffmpeg/** rwk,
+  owner @{HOME}/.cache/fontconfig/** rwk,
+
+  owner @{HOME}/Downloads/ r,
+  owner @{HOME}/Downloads/** r,
+  owner @{HOME}/Documents/ r,
+  owner @{HOME}/Documents/** r,
+  owner @{HOME}/Music/ r,
+  owner @{HOME}/Music/** r,
+  owner @{HOME}/Pictures/ r,
+  owner @{HOME}/Pictures/** r,
+  owner @{HOME}/Videos/ r,
+  owner @{HOME}/Videos/** r,
+  owner @{HOME}/Public/ r,
+  owner @{HOME}/Public/** r,
+
+  include if exists <local/fenrig-ffprobe>
+}

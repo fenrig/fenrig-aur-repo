@@ -5,6 +5,6 @@ Operation = Upgrade
 Target = fenrig-apparmor-profiles
 
 [Action]
-Description = Replacing Firefox/Thunderbird AppArmor policies
+Description = Replacing desktop and CUPS AppArmor policies
 When = PostTransaction
 Exec = /usr/lib/fenrig-apparmor-profiles/reload

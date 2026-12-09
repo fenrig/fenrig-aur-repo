@@ -2,10 +2,24 @@
 
 Experimental Arch package for restrictive AppArmor policies covering native
 Firefox, Thunderbird, LibreOffice, Evince, Gwenview, Okular, Ark, Spectacle,
-Chromium, Google Chrome, Cromite, WoWUp-CF, Mumble, Transmission Qt, Discord, and a specific system
-Electron runtime, plus mpv with its yt-dlp YouTube helper and Lutris, on KDE
+Chromium, Google Chrome, Cromite, WoWUp-CF, Mumble, Transmission Qt, Discord, VLC,
+FFmpeg/FFprobe, LibreOffice, WPS Office, AbiWord, Gnumeric, Calligra, and a specific system Electron runtime,
+plus mpv with its yt-dlp YouTube helper and Lutris, on KDE
 Plasma, especially Plasma Wayland.
 It also installs broad compatibility profiles for Steam/Proton and Wine.
+The package includes an Arch-specific CUPS daemon profile based on Debian's
+current CUPS policy, updated for `/usr/bin/cupsd` and current Arch runtime
+paths. Built-in helpers remain under `cupsd`; unknown vendor backends,
+filters, and drivers transition to a separate compatibility child profile,
+and `cups-pdf` has its own home-writing child profile. Test printer backends,
+filters, vendor drivers, and cups-pdf on the target machine before relying on
+enforcement; the vendor compatibility profile is intentionally broad. If
+installed, `cups-browsed` is covered by its own profile for remote-printer
+discovery and local queue creation. Avahi's system daemon is also covered by
+an Arch-adapted upstream policy.
+Samba's `smbd` is also covered by an Arch-adapted upstream policy. Its
+configured shares should be tested in complain mode first; share-specific
+rules can be supplied through `local/fenrig-smbd-shares`.
 
 GPU support
 
@@ -413,6 +427,28 @@ run inside the mpv profile; they do not receive arbitrary shell execution.
 YouTube playback transitions only `/usr/bin/yt-dlp` into a separate restricted
 child profile with Python libraries and network access. A Lua extension that
 requires another helper must be reviewed and added through a local include.
+
+VLC has explicit GUI, audio/video, GPU, removable-media, and network access,
+while its configuration, cache, and normal media directories remain scoped to
+the owning user. FFprobe is a read-mostly media analyzer with network access
+for URL inputs; FFmpeg additionally has write access to the normal media output
+directories. Both inherit the shared sensitive-data denies and do not receive
+shell/helper execution rules.
+
+LibreOffice and WPS Office share the `fenrig-office-common` abstraction. It
+combines the document/desktop rules with the sensitive-data restrictions, while
+each suite keeps its own installation paths, configuration directories, helper
+transitions, and network behavior in its application profile. WPS Office's
+native document, spreadsheet, presentation, and PDF entry points are covered
+under one profile; its shell launchers remain outside the attachment and only
+the native programs are confined.
+
+AbiWord, Gnumeric, and Calligra use separate profiles over the shared office
+abstraction. The shared office layer supports common Java, Python, OpenCL, and
+Bluetooth integrations while retaining the sensitive-data restrictions. GPG is
+kept application-specific: LibreOffice's signing path uses a separate child
+profile with deliberate access to the user's GnuPG material, while generic
+office applications do not receive that access.
 
 Lutris is intentionally very broad for game launchers and runtimes: it can
 read, write, and execute user-owned files anywhere in `HOME`, as well as use

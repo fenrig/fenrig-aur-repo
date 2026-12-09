@@ -1,0 +1,52 @@
+# vim:syntax=apparmor
+abi <abi/4.0>,
+
+# Sensitive host data that ordinary untrusted desktop applications should not
+# read or modify. This is an opt-in abstraction: include it from an application
+# profile; it does not affect unconfined processes globally.
+
+# Source-control credentials and repository control data.
+deny @{HOME}/.gitconfig{,.*} rwkl,
+deny @{HOME}/.git-credentials rwkl,
+deny @{HOME}/.config/git/** rwkl,
+deny @{HOME}/**/.git/** rwkl,
+
+# SSH, signing, cloud, password-manager, and keyring material.
+deny @{HOME}/.ssh/** rwkl,
+deny @{HOME}/.gnupg/** rwkl,
+deny @{HOME}/.aws/** rwkl,
+deny @{HOME}/.azure/** rwkl,
+deny @{HOME}/.config/gcloud/** rwkl,
+deny @{HOME}/.kube/** rwkl,
+deny @{HOME}/.password-store/** rwkl,
+deny @{HOME}/.local/share/keyrings/** rwkl,
+deny @{HOME}/.local/share/gnome-keyring/** rwkl,
+deny @{HOME}/.config/kwalletd/** rwkl,
+deny @{HOME}/.config/kwalletrc rwkl,
+deny @{run}/user/*/ssh-agent.socket rwkl,
+deny @{run}/user/*/gnupg/S.gpg-agent{,.ssh} rwkl,
+
+# Private keys and certificate containers stored in user-owned trees.
+deny @{HOME}/**/*.pem rwkl,
+deny @{HOME}/**/*.key rwkl,
+deny @{HOME}/**/*.{p12,pfx} rwkl,
+
+# Other high-value application state and shell/persistence files.
+deny @{HOME}/.mozilla/** rwkl,
+deny @{HOME}/.thunderbird/** rwkl,
+deny @{HOME}/.config/google-chrome/** rwkl,
+deny @{HOME}/.config/chromium/** rwkl,
+deny @{HOME}/.config/BraveSoftware/** rwkl,
+deny @{HOME}/.config/autostart/** rwkl,
+deny @{HOME}/.config/systemd/user/** rwkl,
+deny @{HOME}/.local/bin/** rwkl,
+deny @{HOME}/.local/share/applications/** rwkl,
+deny @{HOME}/.bashrc rwkl,
+deny @{HOME}/.bash_profile rwkl,
+deny @{HOME}/.profile rwkl,
+deny @{HOME}/.zshrc rwkl,
+deny @{HOME}/.config/fish/** rwkl,
+deny @{HOME}/.config/zsh/** rwkl,
+deny @{HOME}/.xonshrc rwkl,
+
+include if exists <local/fenrig-user-application>

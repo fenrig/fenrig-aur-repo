@@ -1,0 +1,18 @@
+# vim:syntax=apparmor
+abi <abi/4.0>,
+include <tunables/global>
+
+profile abiword /usr/bin/abiword {
+  include <abstractions/fenrig-office-common>
+
+  /usr/bin/abiword mr,
+  /usr/lib/abiword-3.0/** mr,
+  /usr/share/abiword-3.0/** r,
+
+  owner @{HOME}/.config/abiword/ rw,
+  owner @{HOME}/.config/abiword/** rwk,
+  owner @{HOME}/.cache/abiword/ rw,
+  owner @{HOME}/.cache/abiword/** rwk,
+
+  include if exists <local/fenrig-abiword>
+}

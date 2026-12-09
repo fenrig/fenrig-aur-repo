@@ -1,0 +1,106 @@
+# vim:syntax=apparmor
+abi <abi/4.0>,
+
+@{TFTP_DIR}=/var/tftp /srv/tftp /srv/tftpboot
+
+include <tunables/global>
+
+# Arch adaptation of the upstream dnsmasq policy. The profile covers the
+# standalone daemon and private instances created by Waydroid, NetworkManager,
+# libvirt, LXC, and container networking.
+profile /usr/bin/dnsmasq flags=(attach_disconnected) {
+  include <abstractions/base>
+  include <abstractions/dbus>
+  include <abstractions/nameservice>
+
+  capability chown,
+  capability net_bind_service,
+  capability setgid,
+  capability setuid,
+  capability dac_override,
+  capability net_admin,
+  capability net_raw,
+  network inet raw,
+  network inet6 raw,
+
+  signal (receive) peer=/usr/bin/libvirtd,
+  signal (receive) peer=libvirtd,
+  ptrace (readby) peer=/usr/bin/libvirtd,
+  ptrace (readby) peer=libvirtd,
+
+  owner /dev/tty rw,
+  @{PROC}/@{pid}/fd/ r,
+  @{PROC}/sys/net/ipv6/conf/*/mtu r,
+
+  /etc/dnsmasq.conf r,
+  /etc/dnsmasq.d/ r,
+  /etc/dnsmasq.d/* r,
+  /etc/dnsmasq.d-available/ r,
+  /etc/dnsmasq.d-available/* r,
+  /etc/ethers r,
+  /etc/NetworkManager/dnsmasq.d/ r,
+  /etc/NetworkManager/dnsmasq.d/* r,
+  /etc/NetworkManager/dnsmasq-shared.d/ r,
+  /etc/NetworkManager/dnsmasq-shared.d/* r,
+  /etc/dnsmasq-conf.conf r,
+  /etc/dnsmasq-resolv.conf r,
+
+  /usr/bin/dnsmasq mr,
+  /var/log/dnsmasq*.log w,
+  /usr/share/dnsmasq{-base,}/ r,
+  /usr/share/dnsmasq{-base,}/* r,
+  @{run}/*dnsmasq*.pid w,
+  @{run}/dnsmasq-forwarders.conf r,
+  @{run}/dnsmasq/ r,
+  @{run}/dnsmasq/* rw,
+  /var/lib/misc/dnsmasq.leases rw,
+
+  /{,usr/}bin/{ba,da,}sh ix,
+  @{TFTP_DIR}/ r,
+  @{TFTP_DIR}/** r,
+
+  /var/lib/libvirt/dnsmasq/ r,
+  /var/lib/libvirt/dnsmasq/* r,
+  @{run}/libvirt/network/ r,
+  @{run}/libvirt/network/*.pid rw,
+  /usr/lib{,64}/libvirt/libvirt_leaseshelper Cx -> libvirt_leaseshelper,
+  /usr/libexec/libvirt_leaseshelper Cx -> libvirt_leaseshelper,
+
+  @{run}/lxc/dnsmasq.pid rw,
+  /var/lib/misc/dnsmasq.*.leases rw,
+  @{run}/lxd-bridge/dnsmasq.pid rw,
+  /var/lib/lxd/networks/*/dnsmasq.* r,
+  /var/lib/lxd/networks/*/dnsmasq.leases rw,
+  /var/lib/lxd/networks/*/dnsmasq.pid rw,
+
+  /var/lib/NetworkManager/dnsmasq-*.leases rw,
+  @{run}/nm-dns-dnsmasq.conf r,
+  @{run}/nm-dnsmasq-*.pid rw,
+  @{run}/sendsigs.omit.d/*dnsmasq.pid w,
+  @{run}/NetworkManager/dnsmasq.conf r,
+  @{run}/NetworkManager/dnsmasq.pid w,
+  @{run}/NetworkManager/NetworkManager.pid w,
+
+  @{run}/containers/cni/dnsname/*/dnsmasq.conf r,
+  @{run}/containers/cni/dnsname/*/addnhosts r,
+  @{run}/containers/cni/dnsname/*/pidfile rw,
+  owner @{run}/user/*/containers/cni/dnsname/*/dnsmasq.conf r,
+  owner @{run}/user/*/containers/cni/dnsname/*/addnhosts r,
+  owner @{run}/user/*/containers/cni/dnsname/*/pidfile rw,
+  @{run}/waydroid-lxc/dnsmasq.pid rw,
+
+  profile libvirt_leaseshelper {
+    include <abstractions/base>
+    /etc/libnl-3/classid r,
+    /usr/lib{,64}/libvirt/libvirt_leaseshelper mr,
+    /usr/libexec/libvirt_leaseshelper mr,
+    owner @{PROC}/@{pid}/net/psched r,
+    @{sys}/devices/system/node/ r,
+    @{sys}/devices/system/node/*/meminfo r,
+    /var/lib/libvirt/dnsmasq/*.leases rw,
+    /var/lib/libvirt/dnsmasq/*.status* rw,
+    @{run}/leaseshelper.pid rwk,
+  }
+
+  include if exists <local/fenrig-dnsmasq>
+}

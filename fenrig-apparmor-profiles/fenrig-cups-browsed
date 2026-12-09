@@ -1,0 +1,37 @@
+# vim:syntax=apparmor
+abi <abi/4.0>,
+include <tunables/global>
+
+# Arch installs cups-browsed as /usr/bin/cups-browsed. Keep it separate from
+# cupsd: this daemon discovers remote queues and creates local subscriptions.
+profile /usr/bin/cups-browsed flags=(attach_disconnected) {
+  include <abstractions/base>
+  include <abstractions/nameservice>
+  include <abstractions/cups-client>
+  include <abstractions/dbus>
+  include <abstractions/p11-kit>
+
+  capability sys_nice,
+
+  network unix stream,
+  network unix dgram,
+  network inet stream,
+  network inet dgram,
+  network inet6 stream,
+  network inet6 dgram,
+
+  /usr/bin/cups-browsed mr,
+  /etc/cups/cups-browsed.conf r,
+  /etc/cups/cups-browsed-debian-edu.conf r,
+  /etc/cups/lpoptions r,
+  /etc/cups/ppd/* r,
+  /etc/machine-id r,
+  /{var/,}run/cups/certs/* r,
+  /var/cache/cups/ rw,
+  /var/cache/cups/** rw,
+  /var/log/cups/ rw,
+  /var/log/cups/** rw,
+  /tmp/** rw,
+
+  include if exists <local/fenrig-cups-browsed>
+}

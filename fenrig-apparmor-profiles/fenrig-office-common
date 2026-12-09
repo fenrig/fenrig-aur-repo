@@ -1,0 +1,54 @@
+# vim:syntax=apparmor
+abi <abi/4.0>,
+
+# Shared desktop/document behavior for office suites. The runtime layer adds
+# the common sensitive-data denies (SSH, Git, cloud credentials, keyrings,
+# browser/mail profiles, and shell startup files) without granting office
+# applications access to those stores.
+include <abstractions/fenrig-document-common>
+include <abstractions/fenrig-runtime-common>
+include <abstractions/python>
+include <abstractions/opencl>
+
+# Office suites commonly use embedded scripting, Java-based extensions, GPU
+# calculation/rendering, and Bluetooth "send to" integrations. These are
+# shared compatibility permissions; GPG remains application-specific because
+# it needs deliberate access to private key material.
+network bluetooth,
+/usr/bin/{java,python,python3} rix,
+/usr/lib/jvm/ r,
+/usr/lib/jvm/** r,
+/usr/lib/jvm/**/bin/java mix,
+/usr/lib/jvm/**/jre/bin/java mix,
+/usr/lib/gstreamer-1.0/gst-plugin-scanner rix,
+/usr/lib/gstreamer1.0/gstreamer-1.0/gst-plugin-scanner rix,
+/usr/libexec/gstreamer-1.0/gst-plugin-scanner rix,
+
+owner @{HOME}/.config/ rw,
+owner @{HOME}/.cache/ rw,
+owner @{HOME}/.local/share/ rw,
+owner @{HOME}/.local/state/ rw,
+owner /tmp/** rwk,
+owner /var/tmp/** rwk,
+
+# Common office language, font, and recent-document resources. These are
+# shared data rather than application credentials.
+/usr/share/hunspell/ r,
+/usr/share/hunspell/** r,
+/usr/share/hyphen/ r,
+/usr/share/hyphen/** r,
+/usr/share/mythes/ r,
+/usr/share/mythes/** r,
+/usr/share/liblangtag/ r,
+/usr/share/liblangtag/** r,
+/usr/share/libexttextcat/ r,
+/usr/share/libexttextcat/** r,
+/usr/share/icu/ r,
+/usr/share/icu/** r,
+/usr/share/glib-*/schemas/ r,
+/usr/share/glib-*/schemas/** r,
+owner @{HOME}/.config/gtk-???/bookmarks r,
+owner @{HOME}/.local/share/RecentDocuments/ r,
+owner @{HOME}/.local/share/RecentDocuments/** r,
+
+include if exists <local/fenrig-office-common>

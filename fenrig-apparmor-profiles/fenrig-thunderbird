@@ -6,11 +6,12 @@ profile thunderbird /usr/lib/thunderbird/thunderbird flags=(attach_disconnected)
   include <abstractions/fenrig-browser-common>
   /usr/lib/thunderbird/thunderbird rix,
   owner @{HOME}/.thunderbird/ rw,
-  owner @{HOME}/.thunderbird/** rwk,
+  # Widevine/DRM components may mmap files in the Thunderbird profile.
+  owner @{HOME}/.thunderbird/** rwkm,
   owner @{HOME}/.config/thunderbird/ rw,
   owner @{HOME}/.config/thunderbird/** rwk,
   owner @{HOME}/.cache/thunderbird/ rw,
-  owner @{HOME}/.cache/thunderbird/** rwk,
+  owner @{HOME}/.cache/thunderbird/** rwkm,
   /usr/lib/thunderbird/{crashhelper,gfxtest,plugin-container} rix,
   /usr/lib/thunderbird/ r,
   /usr/lib/thunderbird/** mrix,
