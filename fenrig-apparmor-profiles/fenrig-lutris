@@ -61,6 +61,13 @@ profile lutris /usr/bin/lutris {
   /usr/bin/env ix,
   /usr/bin/wine rix,
   /usr/bin/wineserver rix,
+  # Browser links opened by a game launcher must enter Firefox's own policy;
+  # otherwise the broad /usr/bin/** ix rule leaves Firefox in Lutris and the
+  # protected Mozilla profile deny below prevents Firefox from starting.
+  /usr/bin/firefox Px -> firefox,
+  /usr/lib/firefox/firefox Px -> firefox,
+  /usr/bin/thunderbird Px -> thunderbird,
+  /usr/lib/thunderbird/thunderbird Px -> thunderbird,
   /usr/lib/wine/** ixr,
   /usr/share/lutris/** r,
   /usr/share/lutris/bin/lutris-wrapper rix,

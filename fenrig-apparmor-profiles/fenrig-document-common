@@ -110,6 +110,12 @@ owner @{HOME}/Public/ r,
 owner @{HOME}/Public/** r,
 
 /usr/bin/xdg-open ix,
+# Browser and mail handlers must enter their dedicated profiles instead of
+# inheriting the calling document/office policy.
+/usr/bin/firefox Px -> firefox,
+/usr/lib/firefox/firefox Px -> firefox,
+/usr/bin/thunderbird Px -> thunderbird,
+/usr/lib/thunderbird/thunderbird Px -> thunderbird,
 # KIO workers are separate helper processes started by KDE/Qt applications.
 # Inherit this profile rather than granting arbitrary helper execution.
 /usr/lib/kf6/kioworker ix,

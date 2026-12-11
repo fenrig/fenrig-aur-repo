@@ -2,26 +2,49 @@
 set -eu
 parser=/usr/bin/apparmor_parser
 profiles=/etc/apparmor.d
-failed=0
+
+if [ "$(id -u)" -ne 0 ]; then
+  printf '%s\n' 'fenrig-apparmor-profiles: reload must run as root.' >&2
+  exit 1
+fi
 
 if [ ! -r /sys/kernel/security/apparmor/profiles ]; then
   printf '%s\n' 'fenrig-apparmor-profiles: AppArmor is not active; policy was not loaded.' >&2
   exit 0
 fi
 
-for profile in fenrig-bwrap fenrig-clamav-native fenrig-clamav-quarantine-gui fenrig-clamav-scan-gui fenrig-clamav-scan-quarantine-helper fenrig-firefox fenrig-thunderbird \
-  fenrig-libreoffice fenrig-evince fenrig-gwenview fenrig-okular fenrig-ark fenrig-spectacle \
-  fenrig-chromium fenrig-chrome fenrig-cromite fenrig-wowup-cf fenrig-ferdium fenrig-mumble fenrig-transmission-qt fenrig-mpv-yt-dlp fenrig-lutris fenrig-electron fenrig-discord \
-  fenrig-steam fenrig-wine fenrig-stremio-enhanced fenrig-cupsd fenrig-cups-browsed fenrig-avahi-daemon fenrig-smbd \
-  fenrig-ssh fenrig-openssl; do
-  printf 'fenrig-apparmor-profiles: replacing %s\n' "$profile" >&2
-  if ! "$parser" --replace "$profiles/$profile"; then
-    printf 'fenrig-apparmor-profiles: FAILED to replace %s\n' "$profile" >&2
-    failed=1
+profile_files=
+for profile_file in "$profiles"/fenrig-*; do
+  if [ -f "$profile_file" ]; then
+    profile_files="$profile_files
+$profile_file"
   fi
 done
-if [ "$failed" -ne 0 ]; then
-  printf '%s\n' 'fenrig-apparmor-profiles: one or more policies failed to load; existing kernel policy was not unloaded.' >&2
+
+if [ -z "$profile_files" ]; then
+  printf '%s\n' 'fenrig-apparmor-profiles: no packaged profiles were found.' >&2
   exit 1
 fi
+
+# Parse every profile without touching the kernel first. This prevents a
+# syntax/include error in a later profile from leaving a partially refreshed
+# policy set.
+printf '%s\n' 'fenrig-apparmor-profiles: validating all packaged profiles' >&2
+printf '%s\n' "$profile_files" | sort | while IFS= read -r profile_file; do
+  [ -n "$profile_file" ] || continue
+  if ! "$parser" --skip-kernel-load --skip-read-cache --abort-on-error \
+      -Q "$profile_file"; then
+    printf 'fenrig-apparmor-profiles: validation failed for %s\n' \
+      "${profile_file##*/}" >&2
+    exit 1
+  fi
+done
+
+printf '%s\n' "$profile_files" | sort | while IFS= read -r profile_file; do
+  [ -n "$profile_file" ] || continue
+  profile=${profile_file##*/}
+  printf 'fenrig-apparmor-profiles: replacing %s\n' "$profile" >&2
+  "$parser" --replace "$profile_file"
+done
+
 printf '%s\n' 'fenrig-apparmor-profiles: all policies loaded/replaced successfully.' >&2
